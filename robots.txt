@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cam-on.html
+Disallow: /them-thiet-ke.html
+
+Sitemap: https://viettexuniform.vn/sitemap.xml

@@ -87,6 +87,17 @@
     markMissing(home);
   }
 
+  /* ---------- Trang danh mục: mẫu mới theo nhóm (data-tk-nhom="hoc-sinh") ---------- */
+  document.querySelectorAll('[data-tk-nhom]').forEach(function (box) {
+    var nhom = box.getAttribute('data-tk-nhom');
+    var lim = +box.getAttribute('data-limit') || 4;
+    var list = data.filter(function (d) { return d.nhom === nhom; }).slice(0, lim);
+    var wrap = box.closest('[data-tk-section]');
+    if (!list.length) { if (wrap) wrap.hidden = true; return; }
+    box.innerHTML = list.map(function (it) { return card(it, data.indexOf(it)); }).join('');
+    markMissing(box);
+  });
+
   /* ---------- Trang Thiết kế mới: lọc + xem thêm ---------- */
   var grid = document.getElementById('tk-grid');
   if (grid) {

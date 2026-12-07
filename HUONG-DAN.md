@@ -7,7 +7,11 @@ Website HTML tĩnh, chạy trên mọi hosting (cPanel, Netlify, Vercel, GitHub 
 |---|---|
 | `index.html` | Trang chủ – kiêm trang đích Google Ads chung |
 | `dong-phuc-hoc-sinh.html` | Trang đích Ads + SEO cho **đồng phục học sinh** (sản phẩm mũi nhọn) |
+| `dong-phuc-mam-non.html`, `dong-phuc-tieu-hoc.html`, `dong-phuc-thcs.html`, `dong-phuc-thpt.html` | Trang đích theo **cấp học** |
+| `dong-phuc-the-duc.html`, `dong-phuc-giao-vien.html`, `dong-phuc-sinh-vien.html` | Thể dục, giáo viên, **sinh viên – áo lớp** |
 | `dong-phuc-cong-so.html` | Trang đích Ads + SEO cho **đồng phục công sở** |
+| `ao-polo-dong-phuc.html`, `dong-phuc-nha-hang-khach-san.html`, `bao-ho-lao-dong.html` | Trang đích nhóm **doanh nghiệp** |
+| `kien-thuc.html` + bài viết | **Cẩm nang** (blog): kiến thức, tư vấn, xu hướng |
 | `thiet-ke-moi.html` | **Thiết kế mới mỗi ngày** – lưới mẫu, lọc theo nhóm, bấm xem chi tiết và “Báo giá mẫu này” |
 | `them-thiet-ke.html` | Công cụ nội bộ để đăng mẫu mới (không hiện trên Google) |
 | `san-pham.html` | Danh mục 6 dòng sản phẩm |

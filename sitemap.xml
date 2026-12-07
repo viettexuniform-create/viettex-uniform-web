@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://viettexuniform.vn/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
+  <url><loc>https://viettexuniform.vn/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-hoc-sinh.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-mam-non.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-tieu-hoc.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-thcs.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-thpt.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-sinh-vien.html</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-the-duc.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-giao-vien.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://viettexuniform.vn/thiet-ke-moi.html</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://viettexuniform.vn/dong-phuc-hoc-sinh.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://viettexuniform.vn/dong-phuc-cong-so.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://viettexuniform.vn/san-pham.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://viettexuniform.vn/gioi-thieu.html</loc><lastmod>2026-12-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://viettexuniform.vn/lien-he.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://viettexuniform.vn/chinh-sach.html</loc><lastmod>2026-12-06</lastmod><priority>0.3</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-cong-so.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://viettexuniform.vn/ao-polo-dong-phuc.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://viettexuniform.vn/dong-phuc-nha-hang-khach-san.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://viettexuniform.vn/bao-ho-lao-dong.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://viettexuniform.vn/san-pham.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://viettexuniform.vn/kien-thuc.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://viettexuniform.vn/cach-chon-vai-dong-phuc-hoc-sinh.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://viettexuniform.vn/quy-trinh-may-dong-phuc-truong-hoc.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://viettexuniform.vn/gioi-thieu.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://viettexuniform.vn/lien-he.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://viettexuniform.vn/chinh-sach.html</loc><lastmod>2026-12-07</lastmod><priority>0.3</priority></url>
 </urlset>

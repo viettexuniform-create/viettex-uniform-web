@@ -5,6 +5,7 @@ const ROOT = process.argv[2]; const slugs = process.argv.slice(3);
 const txt = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 for (const slug of slugs) {
   const s = fs.readFileSync(path.join(ROOT, slug + '.html'), 'utf8').replace(/\r\n/g, '\n');
+  if (s.includes('seo-article')) { console.log(slug, '– đã là giao diện mới, bỏ qua (không ghi đè nội dung .json)'); continue; }
   const title = (s.match(/<title>([^<]*)<\/title>/) || [])[1];
   const desc = (s.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   const ogImage = ((s.match(/<meta property="og:image" content="https:\/\/viettexuniform\.vn\/([^"]*)"/) || [])[1]) || 'assets/img/og-image.jpg';

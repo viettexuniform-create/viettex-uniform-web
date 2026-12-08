@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/san-pham.css">
 
   <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của bạn vào đây -->
 
@@ -42,30 +43,28 @@
         {
           "@type": "ListItem",
           "position": 2,
+          "name": "Sản phẩm",
+          "item": "https://viettexuniform.vn/san-pham.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "name": "Đồng phục học sinh",
           "item": "https://viettexuniform.vn/dong-phuc-hoc-sinh.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
-          "name": "THPT",
+          "position": 4,
+          "name": "Đồng phục THPT",
           "item": "https://viettexuniform.vn/dong-phuc-thpt.html"
         }
       ]
     },
     {
-      "@type": "Service",
-      "name": "May đồng phục học sinh THPT",
-      "serviceType": "May đồng phục học sinh THPT",
-      "provider": {
-        "@type": "Organization",
-        "name": "Viettex Uniform",
-        "url": "https://viettexuniform.vn/"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Việt Nam"
-      }
+      "@type": "CollectionPage",
+      "name": "Đồng phục THPT",
+      "url": "https://viettexuniform.vn/dong-phuc-thpt.html",
+      "description": "May đồng phục học sinh THPT – cấp 3: sơ mi trắng, cà vạt, vest, chân váy, áo khoác, đồng phục thể dục. Thiết kế trẻ trung, thêu logo trường, may mẫu trước. Gọi 0904 673 188."
     },
     {
       "@type": "FAQPage",
@@ -126,13 +125,13 @@
     </a>
     <nav class="nav" aria-label="Menu chính">
       <ul>
-        <li class="has-sub active"><a href="dong-phuc-hoc-sinh.html">Học sinh – Sinh viên</a>
+        <li class="has-sub"><a href="dong-phuc-hoc-sinh.html">Học sinh – Sinh viên</a>
           <ul class="sub sub--2col">
             <li class="sub-head">Theo cấp học</li>
             <li><a href="dong-phuc-mam-non.html">Đồng phục mầm non</a></li>
             <li><a href="dong-phuc-tieu-hoc.html">Đồng phục tiểu học</a></li>
             <li><a href="dong-phuc-thcs.html">Đồng phục THCS</a></li>
-            <li><a href="dong-phuc-thpt.html" aria-current="page">Đồng phục THPT</a></li>
+            <li><a href="dong-phuc-thpt.html">Đồng phục THPT</a></li>
             <li class="sub-head">Theo nhu cầu</li>
             <li><a href="dong-phuc-the-duc.html">Đồng phục thể dục</a></li>
             <li><a href="dong-phuc-giao-vien.html">Đồng phục giáo viên</a></li>
@@ -140,7 +139,7 @@
             <li class="sub-all"><a href="dong-phuc-hoc-sinh.html">Tất cả đồng phục học sinh →</a></li>
           </ul>
         </li>
-        <li class="has-sub"><a href="san-pham.html">Doanh nghiệp</a>
+        <li class="has-sub active"><a href="san-pham.html">Doanh nghiệp</a>
           <ul class="sub">
             <li><a href="dong-phuc-cong-so.html">Đồng phục công sở</a></li>
             <li><a href="ao-polo-dong-phuc.html">Áo polo – áo thun</a></li>
@@ -155,7 +154,7 @@
         <li><a href="lien-he.html">Liên hệ</a></li>
       </ul>
     </nav>
-    <a href="#bao-gia" class="btn btn--primary">Nhận báo giá</a>
+    <a href="lien-he.html#bao-gia" class="btn btn--primary">Nhận báo giá</a>
     <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -163,175 +162,131 @@
 </header>
 
 <main id="main">
-<section class="hero">
-    <div class="container">
-      <div>
-        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Trang chủ</a></li><li><a href="dong-phuc-hoc-sinh.html">Đồng phục học sinh</a></li><li aria-current="page">THPT</li></ol></nav>
-        <h1>Đồng phục học sinh THPT <em>trẻ trung, đậm bản sắc</em></h1>
-        <p class="hero-lead">Sơ mi trắng, cà vạt navy, vest, áo khoác – Viettex Uniform thiết kế đồng phục cấp 3 hiện đại, tôn dáng để học sinh tự hào khoác lên mình màu áo của trường.</p>
-        <ul class="hero-points">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Sơ mi trắng – cà vạt thêu logo</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Vest, gile cho lễ, sự kiện</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Áo khoác đồng bộ nhận diện</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Thiết kế miễn phí, may mẫu trước</li>
-        </ul>
-        <div class="hero-cta">
-          <a href="tel:0904673188" class="btn btn--primary">Gọi tư vấn 0904 673 188</a>
-          <a href="#san-pham" class="btn btn--ghost">Xem hạng mục may</a>
-        </div>
-      </div>
-      <div class="hero-media"><img src="assets/img/hoc-sinh-thpt.jpg" alt="Đồng phục học sinh THPT sơ mi trắng cà vạt navy" width="1000" height="750" fetchpriority="high"></div>
+<section class="cat-top">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Trang chủ</a></li><li><a href="san-pham.html">Sản phẩm</a></li><li><a href="dong-phuc-hoc-sinh.html">Đồng phục học sinh</a></li><li aria-current="page">Đồng phục THPT</li></ol></nav>
+    <div class="cat-title cat-title--center">
+      <h1>Đồng phục THPT</h1>
     </div>
-  </section>
+    <nav class="cat-chips" aria-label="Danh mục sản phẩm"><a href="dong-phuc-hoc-sinh.html" aria-current="page">Đồng phục học sinh</a><a href="dong-phuc-sinh-vien.html">Sinh viên – áo lớp</a><a href="dong-phuc-the-duc.html">Đồng phục thể dục</a><a href="dong-phuc-giao-vien.html">Đồng phục giáo viên</a><a href="dong-phuc-cong-so.html">Đồng phục công sở</a><a href="ao-polo-dong-phuc.html">Áo polo đồng phục</a><a href="dong-phuc-nha-hang-khach-san.html">Nhà hàng – khách sạn – spa</a><a href="bao-ho-lao-dong.html">Bảo hộ lao động</a></nav>
+  </div>
+</section>
 
-  <section class="section" id="san-pham">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Hạng mục may</span>
-        <h2>Bộ đồng phục THPT</h2>
-        <p>Từ đồng phục hằng ngày đến đồng phục lễ, sự kiện và thể thao.</p>
+<section>
+  <div class="container catalog">
+    <aside class="cat-side" aria-label="Danh mục">
+      <h2>Học sinh – sinh viên</h2>
+      <ul>
+        <li><a href="dong-phuc-mam-non.html">Đồng phục mầm non</a></li>
+        <li><a href="dong-phuc-tieu-hoc.html">Đồng phục tiểu học</a></li>
+        <li><a href="dong-phuc-thcs.html">Đồng phục THCS</a></li>
+        <li><a href="dong-phuc-thpt.html" aria-current="page">Đồng phục THPT</a></li>
+        <li><a href="dong-phuc-the-duc.html">Đồng phục thể dục</a></li>
+        <li><a href="dong-phuc-giao-vien.html">Đồng phục giáo viên</a></li>
+        <li><a href="dong-phuc-sinh-vien.html">Sinh viên – áo lớp</a></li>
+      </ul>
+      <h2>Doanh nghiệp</h2>
+      <ul>
+        <li><a href="dong-phuc-cong-so.html">Đồng phục công sở</a></li>
+        <li><a href="ao-polo-dong-phuc.html">Áo polo đồng phục</a></li>
+        <li><a href="dong-phuc-nha-hang-khach-san.html">Nhà hàng – khách sạn – spa</a></li>
+        <li><a href="bao-ho-lao-dong.html">Bảo hộ lao động</a></li>
+      </ul>
+      <div class="side-call">Cần tư vấn đồng phục THPT?<strong>0904 673 188</strong><a href="lien-he.html#bao-gia" class="btn btn--primary">Nhận báo giá</a></div>
+    </aside>
+
+    <div>
+      <div class="cat-toolbar">
+        <span class="cat-count" aria-live="polite">Mẫu đang được cập nhật</span>
       </div>
-      <div class="grid grid-3">
-        <div class="feature reveal"><h3>Sơ mi trắng</h3><p>Form suông hoặc slim, cổ đức, thêu logo trên túi ngực.</p></div>
-        <div class="feature reveal"><h3>Cà vạt, nơ</h3><p>Màu navy hoặc màu trường, thêu / dệt logo.</p></div>
-        <div class="feature reveal"><h3>Quần âu, chân váy</h3><p>Tuyết mưa đứng form; chân váy xếp ly hoặc chữ A.</p></div>
-        <div class="feature reveal"><h3>Vest, gile</h3><p>Cho lễ khai giảng, bế giảng, sự kiện và đội tuyển.</p></div>
-        <div class="feature reveal"><h3>Áo khoác</h3><p>Áo gió, bomber, hoodie in logo – phong cách trẻ.</p></div>
-        <div class="feature reveal"><h3>Đồng phục thể dục</h3><p>Polo, áo thun, quần thể thao co giãn, thấm hút.</p></div>
+      <div class="p-grid p-grid--tall">
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
+        <div class="p-slot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--soft" data-tk-section>
-    <div class="container">
-      <div class="section-head reveal"><span class="eyebrow">Cập nhật mỗi ngày</span><h2>Mẫu thiết kế mới</h2></div>
-      <div class="design-grid" data-tk-nhom="hoc-sinh" data-limit="4"></div>
-      <p style="text-align:center;margin-top:28px"><a href="thiet-ke-moi.html?nhom=hoc-sinh" class="btn btn--outline">Xem tất cả mẫu</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container" style="max-width:900px">
-      <div class="prose reveal">
-        <span class="eyebrow">Dành cho trường THPT</span>
-        <h2>Đồng phục cấp 3 – hình ảnh của nhà trường</h2>
-        <p>Đồng phục THPT xuất hiện trong ảnh kỷ yếu, sự kiện, mạng xã hội của học sinh. Một thiết kế đẹp và nhất quán trở thành hình ảnh nhận diện mạnh mẽ cho nhà trường.</p>
-        <ul><li><strong>Phong cách sơ mi trắng – cà vạt navy</strong> sang trọng, dễ phối.</li><li><strong>Form tôn dáng</strong> cho học sinh nam và nữ.</li><li><strong>Đồng bộ áo lớp, áo khoá</strong> theo nhận diện chung.</li><li><strong>Chất lượng ổn định</strong> giữa các đợt may bổ sung.</li></ul>
+      <div class="cat-help">
+        <p>Chưa thấy mẫu ưng ý? Viettex thiết kế đồng phục THPT theo yêu cầu của bạn – miễn phí.</p>
+        <a href="lien-he.html#bao-gia" class="btn btn--primary">Liên hệ tư vấn</a>
+        <a href="tel:0904673188" class="btn btn--outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0904 673 188</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section section--soft">
-    <div class="container prose reveal" style="max-width:900px">
+<section class="section section--soft">
+  <div class="container">
+    <div class="seo-article seo-article--short prose collapsed" id="bai-viet">
+      <p class="seo-lead">Sơ mi trắng, cà vạt navy, vest, áo khoác – Viettex Uniform thiết kế đồng phục cấp 3 hiện đại, tôn dáng để học sinh tự hào khoác lên mình màu áo của trường.</p>
+      <h2>Bộ đồng phục THPT</h2>
+      <p>Từ đồng phục hằng ngày đến đồng phục lễ, sự kiện và thể thao.</p>
+      <ul><li><strong>Sơ mi trắng:</strong> Form suông hoặc slim, cổ đức, thêu logo trên túi ngực.</li>
+      <li><strong>Cà vạt, nơ:</strong> Màu navy hoặc màu trường, thêu / dệt logo.</li>
+      <li><strong>Quần âu, chân váy:</strong> Tuyết mưa đứng form; chân váy xếp ly hoặc chữ A.</li>
+      <li><strong>Vest, gile:</strong> Cho lễ khai giảng, bế giảng, sự kiện và đội tuyển.</li>
+      <li><strong>Áo khoác:</strong> Áo gió, bomber, hoodie in logo – phong cách trẻ.</li>
+      <li><strong>Đồng phục thể dục:</strong> Polo, áo thun, quần thể thao co giãn, thấm hút.</li>
+      </ul>
+      <h2>Đồng phục cấp 3 – hình ảnh của nhà trường</h2>
+      <p>Đồng phục THPT xuất hiện trong ảnh kỷ yếu, sự kiện, mạng xã hội của học sinh. Một thiết kế đẹp và nhất quán trở thành hình ảnh nhận diện mạnh mẽ cho nhà trường.</p>
+      <ul><li><strong>Phong cách sơ mi trắng – cà vạt navy</strong> sang trọng, dễ phối.</li><li><strong>Form tôn dáng</strong> cho học sinh nam và nữ.</li><li><strong>Đồng bộ áo lớp, áo khoá</strong> theo nhận diện chung.</li><li><strong>Chất lượng ổn định</strong> giữa các đợt may bổ sung.</li></ul>
       <h2 id="bang-vai">Chất liệu đồng phục THPT</h2>
       <table>
-        <thead><tr><th>Chất liệu</th><th>Đặc điểm</th><th>Phù hợp</th></tr></thead>
-        <tbody><tr><td>Kate / cotton pha</td><td>Thoáng mát, ít nhăn, dễ giặt ủi</td><td>Áo sơ mi</td></tr><tr><td>Kaki</td><td>Dày dặn, bền, đứng form</td><td>Quần, váy, yếm</td></tr><tr><td>Tuyết mưa</td><td>Mịn, không xù, giữ nếp</td><td>Quần âu, chân váy, vest</td></tr><tr><td>Thun cá sấu / thun lạnh</td><td>Co giãn, thấm mồ hôi</td><td>Áo thể dục, áo polo</td></tr><tr><td>Vải gió / nỉ</td><td>Chắn gió, giữ ấm</td><td>Áo khoác mùa đông</td></tr></tbody>
+      <thead><tr><th>Chất liệu</th><th>Đặc điểm</th><th>Phù hợp</th></tr></thead>
+      <tbody><tr><td>Kate / cotton pha</td><td>Thoáng mát, ít nhăn, dễ giặt ủi</td><td>Áo sơ mi</td></tr><tr><td>Kaki</td><td>Dày dặn, bền, đứng form</td><td>Quần, váy, yếm</td></tr><tr><td>Tuyết mưa</td><td>Mịn, không xù, giữ nếp</td><td>Quần âu, chân váy, vest</td></tr><tr><td>Thun cá sấu / thun lạnh</td><td>Co giãn, thấm mồ hôi</td><td>Áo thể dục, áo polo</td></tr><tr><td>Vải gió / nỉ</td><td>Chắn gió, giữ ấm</td><td>Áo khoác mùa đông</td></tr></tbody>
       </table>
       <p>Viettex Uniform gửi mẫu vải thực tế để Ban giám hiệu và Hội phụ huynh xem, so màu trước khi chốt. Đơn giá phụ thuộc chất liệu, kiểu dáng, số lượng và cách thêu in – gửi yêu cầu để nhận báo giá chi tiết từng hạng mục.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal"><span class="eyebrow">Quy trình</span><h2>Quy trình may đồng phục cho trường THPT</h2></div>
-      <ol class="steps">
-        <li class="reveal"><h3>Tư vấn</h3><p>Tiếp nhận nhu cầu, số lượng học sinh, ngân sách và mốc khai giảng.</p></li>
-        <li class="reveal"><h3>Thiết kế</h3><p>Lên mẫu theo logo, màu nhận diện của trường – miễn phí.</p></li>
-        <li class="reveal"><h3>May mẫu duyệt</h3><p>May mẫu thật để Ban giám hiệu, Hội phụ huynh duyệt form và vải.</p></li>
-        <li class="reveal"><h3>Đăng ký size</h3><p>Gửi bảng size, mẫu thử size; hỗ trợ tổng hợp size theo lớp.</p></li>
-        <li class="reveal"><h3>Sản xuất</h3><p>Cắt – may – thêu in – kiểm tra chất lượng từng sản phẩm.</p></li>
-        <li class="reveal"><h3>Giao theo lớp</h3><p>Đóng gói, ghi tên theo lớp và giao tận trường.</p></li>
+      <h2>Quy trình may đồng phục cho trường THPT</h2>
+      <ol>
+      <li><strong>Tư vấn:</strong> Tiếp nhận nhu cầu, số lượng học sinh, ngân sách và mốc khai giảng.</li>
+      <li><strong>Thiết kế:</strong> Lên mẫu theo logo, màu nhận diện của trường – miễn phí.</li>
+      <li><strong>May mẫu duyệt:</strong> May mẫu thật để Ban giám hiệu, Hội phụ huynh duyệt form và vải.</li>
+      <li><strong>Đăng ký size:</strong> Gửi bảng size, mẫu thử size; hỗ trợ tổng hợp size theo lớp.</li>
+      <li><strong>Sản xuất:</strong> Cắt – may – thêu in – kiểm tra chất lượng từng sản phẩm.</li>
+      <li><strong>Giao theo lớp:</strong> Đóng gói, ghi tên theo lớp và giao tận trường.</li>
       </ol>
+      <h2>Câu hỏi thường gặp</h2>
+      <h3>Đồng phục THPT phổ biến gồm những gì?</h3><p>Phổ biến nhất là sơ mi trắng, quần âu hoặc chân váy tối màu, cà vạt hoặc nơ, áo khoác mùa đông và đồng phục thể dục. Nhiều trường may thêm vest cho lễ và sự kiện.</p>
+      <h3>Có may áo lớp, áo kỷ yếu cho học sinh THPT không?</h3><p>Có. Xem thêm trang Đồng phục sinh viên – áo lớp để tham khảo các mẫu áo lớp, áo kỷ yếu.</p>
+      <h3>Viettex có thêu logo lên cà vạt không?</h3><p>Có. Logo có thể thêu hoặc dệt trên cà vạt, nơ, túi áo và tay áo.</p>
+      <h3>Thời gian sản xuất bao lâu?</h3><p>Tùy số lượng và hạng mục. Gửi yêu cầu để Viettex Uniform lên tiến độ cụ thể theo mốc khai giảng của trường.</p>
     </div>
-  </section>
+    <div class="seo-toggle"><button type="button" class="btn btn--outline" aria-expanded="false" aria-controls="bai-viet">Xem thêm nội dung</button></div>
+  </div>
+</section>
+<section class="seen-sec" id="da-xem" aria-labelledby="da-xem-tieu-de" data-seen hidden>
+  <div class="container">
+    <div class="seen-head">
+      <h2 class="seen-title" id="da-xem-tieu-de">Sản phẩm đã xem</h2>
+      <div class="seen-nav"><button type="button" class="seen-prev" aria-label="Xem mục trước">‹</button><button type="button" class="seen-next" aria-label="Xem mục tiếp">›</button></div>
+    </div>
+    <div class="seen-strip">
 
-  <section class="section section--soft">
-    <div class="container">
-      <div class="section-head reveal"><span class="eyebrow">Hỏi đáp</span><h2>Câu hỏi thường gặp</h2></div>
-      <div class="faq reveal">
-        <details open><summary>Đồng phục THPT phổ biến gồm những gì?</summary><div>Phổ biến nhất là sơ mi trắng, quần âu hoặc chân váy tối màu, cà vạt hoặc nơ, áo khoác mùa đông và đồng phục thể dục. Nhiều trường may thêm vest cho lễ và sự kiện.</div></details>
-        <details><summary>Có may áo lớp, áo kỷ yếu cho học sinh THPT không?</summary><div>Có. Xem thêm trang Đồng phục sinh viên – áo lớp để tham khảo các mẫu áo lớp, áo kỷ yếu.</div></details>
-        <details><summary>Viettex có thêu logo lên cà vạt không?</summary><div>Có. Logo có thể thêu hoặc dệt trên cà vạt, nơ, túi áo và tay áo.</div></details>
-        <details><summary>Thời gian sản xuất bao lâu?</summary><div>Tùy số lượng và hạng mục. Gửi yêu cầu để Viettex Uniform lên tiến độ cụ thể theo mốc khai giảng của trường.</div></details>
-      </div>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal" style="margin-bottom:24px"><span class="eyebrow">Xem thêm</span><h2>Danh mục liên quan</h2></div>
-      <div class="reveal" style="display:flex;justify-content:center"><div class="cat-links"><a href="dong-phuc-hoc-sinh.html">Đồng phục học sinh</a><a href="dong-phuc-mam-non.html">Đồng phục mầm non</a><a href="dong-phuc-tieu-hoc.html">Đồng phục tiểu học</a><a href="dong-phuc-thcs.html">Đồng phục THCS</a><a href="dong-phuc-thpt.html" aria-current="page">Đồng phục THPT</a><a href="dong-phuc-the-duc.html">Đồng phục thể dục</a><a href="dong-phuc-giao-vien.html">Đồng phục giáo viên</a><a href="dong-phuc-sinh-vien.html">Sinh viên – áo lớp</a></div></div>
+  </div>
+</section>
+<section class="seen-sec" id="lien-quan" aria-labelledby="lien-quan-tieu-de">
+  <div class="container">
+    <div class="seen-head">
+      <h2 class="seen-title" id="lien-quan-tieu-de">Sản phẩm liên quan</h2>
+      <div class="seen-nav"><button type="button" class="seen-prev" aria-label="Xem mục trước">‹</button><button type="button" class="seen-next" aria-label="Xem mục tiếp">›</button></div>
     </div>
-  </section>
-
-  <section class="section section--soft quote-section">
-    <div class="container split">
-      <div class="reveal">
-        <span class="eyebrow">Báo giá miễn phí</span>
-        <h2>Thiết kế đồng phục THPT mang bản sắc trường bạn</h2>
-        <p>Gửi logo – nhận bản thiết kế và báo giá miễn phí.</p>
-        <ul class="checklist">
-          <li>Hotline / Zalo: <a href="tel:0904673188"><strong>0904 673 188</strong></a></li>
-          <li>Email: <a href="mailto:maymacviettex@gmail.com">maymacviettex@gmail.com</a></li>
-          <li>Thiết kế mẫu miễn phí, may mẫu duyệt trước khi sản xuất</li>
-        </ul>
-        <a href="https://zalo.me/0904673188" class="btn btn--outline" target="_blank" rel="noopener">Chat Zalo ngay</a>
-      </div>
-      <div class="quote-card" id="bao-gia">
-        <h2>Nhận báo giá trong 30 phút</h2>
-        <p>Để lại thông tin, chuyên viên Viettex Uniform sẽ gọi tư vấn miễn phí.</p>
-        <form data-quote-form novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="q-name">Họ và tên *</label>
-              <input id="q-name" name="ho_ten" type="text" autocomplete="name" required placeholder="Nguyễn Văn A">
-              <span class="err">Vui lòng nhập họ tên</span>
-            </div>
-            <div class="field">
-              <label for="q-phone">Số điện thoại *</label>
-              <input id="q-phone" name="so_dien_thoai" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx">
-              <span class="err">Số điện thoại chưa đúng</span>
-            </div>
-            <div class="field full">
-              <label for="q-org">Tên trường / doanh nghiệp</label>
-              <input id="q-org" name="don_vi" type="text" autocomplete="organization" placeholder="Trường THCS ... / Công ty ...">
-            </div>
-            <div class="field">
-              <label for="q-type">Loại đồng phục *</label>
-              <select id="q-type" name="loai_dong_phuc" required>
-                <option value="">Chọn loại</option>
-                <option selected>Đồng phục học sinh</option>
-                <option>Đồng phục sinh viên – áo lớp</option>
-                <option>Đồng phục công sở</option>
-                <option>Áo thun – áo polo doanh nghiệp</option>
-                <option>Đồng phục ngành dịch vụ</option>
-                <option>Bảo hộ lao động</option>
-                <option>Khác</option>
-              </select>
-              <span class="err">Vui lòng chọn loại đồng phục</span>
-            </div>
-            <div class="field">
-              <label for="q-qty">Số lượng</label>
-              <select id="q-qty" name="so_luong">
-                <option value="">Chọn số lượng</option>
-                <option>20 – 50 sản phẩm</option>
-                <option>50 – 200 sản phẩm</option>
-                <option>200 – 1.000 sản phẩm</option>
-                <option>Trên 1.000 sản phẩm</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="q-note">Yêu cầu thêm</label>
-              <textarea id="q-note" name="ghi_chu" placeholder="Màu sắc, chất liệu, thời gian cần hàng..."></textarea>
-            </div>
-          </div>
-          <button type="submit" class="btn btn--primary btn--block" style="margin-top:14px">Nhận báo giá</button>
-          <p class="form-note">Thông tin của bạn được bảo mật và chỉ dùng để tư vấn. <a href="chinh-sach.html#bao-mat" style="text-decoration:underline">Chính sách bảo mật</a></p>
-        </form>
-      </div>
+    <div class="seen-strip">
+        <a class="seen-card" href="dong-phuc-hoc-sinh.html"><span class="seen-img"><img src="assets/img/dong-phuc-hoc-sinh.jpg" alt="Đồng phục học sinh" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục học sinh</span></a>
+        <a class="seen-card" href="dong-phuc-mam-non.html"><span class="seen-img"><img src="assets/img/hoc-sinh-mam-non.jpg" alt="Đồng phục mầm non" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục mầm non</span></a>
+        <a class="seen-card" href="dong-phuc-tieu-hoc.html"><span class="seen-img"><img src="assets/img/hoc-sinh-tieu-hoc.jpg" alt="Đồng phục tiểu học" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục tiểu học</span></a>
+        <a class="seen-card" href="dong-phuc-thcs.html"><span class="seen-img"><img src="assets/img/hoc-sinh-thcs.jpg" alt="Đồng phục THCS" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục THCS</span></a>
+        <a class="seen-card" href="dong-phuc-the-duc.html"><span class="seen-img"><img src="assets/img/ao-polo-dong-phuc.jpg" alt="Đồng phục thể dục" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục thể dục</span></a>
+        <a class="seen-card" href="dong-phuc-giao-vien.html"><span class="seen-img"><img src="assets/img/cong-so-so-mi-nu.jpg" alt="Đồng phục giáo viên" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục giáo viên</span></a>
+        <a class="seen-card" href="dong-phuc-sinh-vien.html"><span class="seen-img"><img src="assets/img/dong-phuc-sinh-vien.jpg" alt="Đồng phục sinh viên – áo lớp" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục sinh viên – áo lớp</span></a>
+        <a class="seen-card" href="dong-phuc-cong-so.html"><span class="seen-img"><img src="assets/img/dong-phuc-cong-so.jpg" alt="Đồng phục công sở" width="1000" height="750" loading="lazy"></span><span class="seen-name">Đồng phục công sở</span></a>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
@@ -395,11 +350,10 @@
 <nav class="mobile-bar" aria-label="Liên hệ nhanh">
   <a href="tel:0904673188"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Gọi ngay</a>
   <a href="https://zalo.me/0904673188" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Zalo</a>
-  <a href="#bao-gia" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Báo giá</a>
+  <a href="lien-he.html#bao-gia" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Báo giá</a>
 </nav>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/data/thiet-ke-moi.js" defer></script>
-<script src="assets/js/thiet-ke.js" defer></script>
+<script src="assets/js/san-pham.js" defer></script>
 </body>
 </html>

@@ -138,16 +138,16 @@
 .pd-share a:hover, .pd-share button:hover { background: var(--mist); }
 .pd-share svg { width: 16px; height: 16px; }
 
-.pd-detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
-.pd-detail h2 { font-size: 1.35rem; text-transform: uppercase; letter-spacing: .02em; padding-bottom: 12px; border-bottom: 2px solid var(--navy); margin-bottom: 20px; }
-.pd-box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-.pd-box .prose { max-width: none; }
-.pd-box .prose h3 { margin-top: 1.4em; }
-.pd-box .prose > :first-child { margin-top: 0; }
-.pd-aside { position: sticky; top: 96px; background: var(--navy); color: var(--mist); border-radius: 18px; padding: 26px; }
-.pd-aside h3 { color: #fff; }
-.pd-aside p { font-size: .9rem; }
-.pd-aside .btn { width: 100%; margin-top: 8px; }
+/* Chi tiết sản phẩm – ngắn gọn như trang đối thủ */
+.pd-detail-sec { padding: 8px 0 24px; }
+.pd-detail-title { font-size: 1.2rem; text-transform: uppercase; letter-spacing: .03em; padding-bottom: 12px; border-bottom: 2px solid var(--line); margin-bottom: 20px; position: relative; }
+.pd-detail-title::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 120px; height: 2px; background: var(--navy); }
+.pd-detail-body { max-width: 860px; }
+.pd-detail-body h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.pd-detail-body ul { margin: 0 0 12px; padding-left: 1.2em; }
+.pd-detail-body li { margin-bottom: 4px; color: #384252; }
+.pd-detail-body p { color: #384252; margin-bottom: 10px; }
+.pd-detail-body .btn { margin-top: 6px; }
 
 .size-modal { border: 0; padding: 0; border-radius: 18px; width: min(760px, calc(100% - 32px)); max-height: calc(100% - 32px); box-shadow: var(--shadow-lg); }
 .size-modal::backdrop { background: rgba(9, 30, 57, .7); }
@@ -165,8 +165,6 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .p-grid { grid-template-columns: repeat(3, 1fr); }
-  .pd-detail { grid-template-columns: 1fr; }
-  .pd-aside { position: static; }
 }
 @media (max-width: 900px) {
   .catalog { grid-template-columns: 1fr; }
@@ -188,6 +186,11 @@
   .pd-commit { grid-template-columns: 1fr 1fr; row-gap: 14px; }
   .pd-commit li:nth-child(3) { border-left: 0; }
   .pd-specs div { grid-template-columns: 110px 1fr; }
-  .pd-box { padding: 20px; }
   .size-modal .inner { padding: 22px 16px; overflow-x: auto; }
 }
+
+/* Sản phẩm tương tự – ngay trước chân trang */
+.pd-similar { padding: 32px 0 72px; }
+.pd-similar .pd-detail-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pd-similar .pd-detail-title a { font-size: .82rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--navy-2); }
+.pd-similar .pd-detail-title a:hover { color: var(--navy); }

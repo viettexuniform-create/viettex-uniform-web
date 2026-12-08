@@ -315,6 +315,7 @@ for (const p of products) {
   const others = products.filter(o => o !== p);
   const pc = [['index.html', 'Trang chủ'], ['san-pham.html', 'Sản phẩm'], [CAT_PREVIEW, 'Áo polo đồng phục'], [p.slug + '.html', p.ma]];
   const full = `${p.ten} ${p.ma}`;
+  const CONTACT = `lien-he.html?mau=${p.ma}#bao-gia`;
   const body = `<section class="pd-wrap">
   <div class="container">
     ${crumbs(pc)}
@@ -378,44 +379,27 @@ ${GALLERY_SLOTS.map(s => `          <button type="button" class="pd-thumb is-emp
   </div>
 </section>
 
-<section class="section section--soft" style="padding-top:64px">
-  <div class="container pd-detail">
-    <div>
-      <h2>Chi tiết sản phẩm</h2>
-      <div class="pd-box">
-        <div class="prose">
-          <h3>${esc(full)}</h3>
-          <ul>
-            <li><strong>Màu sắc:</strong> ${p.tenMau}, viền cổ và bo tay ${p.vien.toLowerCase()} (tùy chọn theo nhận diện thương hiệu).</li>
-            <li><strong>Kiểu dáng:</strong> cổ bẻ dệt bo, nẹp 3 cúc, tay ngắn bo dệt; nam form suông vừa, nữ form ôm nhẹ.</li>
-            <li><strong>Chất liệu:</strong> <span class="todo">cá sấu CVC</span>, có thể chọn cá sấu TC, cá sấu poly hoặc cotton.</li>
-            <li><strong>Phối đồ gợi ý:</strong> ${p.phoi.charAt(0).toLowerCase() + p.phoi.slice(1)}.</li>
-          </ul>
-          <p>${esc(p.moTa)}</p>
-          <h3>Thêu, in logo theo yêu cầu</h3>
-          <p>Logo được thêu vi tính hoặc in ở ngực trái, tay áo hoặc sau lưng. Viettex gửi bản thiết kế miễn phí và may mẫu thật để bạn duyệt chất liệu, form dáng và màu sắc trước khi sản xuất hàng loạt.</p>
-          <h3>Hướng dẫn bảo quản</h3>
-          <ul>
-            <li>Giặt nước lạnh hoặc ấm dưới 40°C, lộn trái áo trước khi giặt.</li>
-            <li>Không dùng chất tẩy mạnh; giặt riêng áo màu đậm trong vài lần đầu.</li>
-            <li>Phơi nơi thoáng mát, tránh nắng gắt; là ở nhiệt độ thấp, không là trực tiếp lên logo in.</li>
-          </ul>
-          <p>Vui lòng liên hệ hotline <a href="tel:0904673188"><strong>${HOT}</strong></a> để được tư vấn mẫu ${p.ma}.</p>
-        </div>
-      </div>
+<section class="pd-detail-sec">
+  <div class="container">
+    <h2 class="pd-detail-title">Chi tiết sản phẩm</h2>
+    <div class="pd-detail-body">
+      <h3>${esc(full)}</h3>
+      <ul>
+        <li><strong>Màu sắc:</strong> ${p.tenMau} phối viền ${p.vien.toLowerCase()} (tùy chọn).</li>
+        <li><strong>Kiểu dáng:</strong> polo cổ bẻ, nẹp 3 cúc; nam form suông, nữ form ôm nhẹ.</li>
+        <li><strong>Chất liệu:</strong> <span class="todo">cá sấu CVC</span>, TC, poly, cotton (tùy chọn).</li>
+      </ul>
+      <p>${esc(p.moTa.split('. ').slice(0, 2).join('. ').replace(/.?$/, '.'))}</p>
+      <p><strong>In/thêu logo theo yêu cầu.</strong></p>
+      <p>Vui lòng liên hệ hotline <a href="tel:0904673188"><strong>${HOT}</strong></a> để được tư vấn.</p>
+      <a href="${CONTACT}" class="btn btn--primary">Liên hệ tư vấn</a>
     </div>
-    <aside class="pd-aside">
-      <h3>Đặt may mẫu ${p.ma}</h3>
-      <p>Gửi logo, màu thương hiệu và số lượng – nhận bản thiết kế và báo giá miễn phí.</p>
-      <a href="#bao-gia" class="btn btn--primary">Liên hệ tư vấn</a>
-      <a href="https://zalo.me/0904673188" class="btn btn--ghost" target="_blank" rel="noopener">Chat Zalo</a>
-    </aside>
   </div>
 </section>
 
-<section class="section">
+<section class="pd-similar">
   <div class="container">
-    <div class="section-head-row"><h2>Sản phẩm tương tự</h2><a href="${CAT_PREVIEW}" class="btn btn--outline">Xem tất cả áo polo</a></div>
+    <h2 class="pd-detail-title">Sản phẩm tương tự <a href="${CAT_PREVIEW}">Xem tất cả →</a></h2>
     <div class="p-grid">
 ${others.map(o => card(o, false)).join('\n')}
     </div>
@@ -439,7 +423,9 @@ ${others.map(o => card(o, false)).join('\n')}
     crumbSchema(pc),
     { '@type': 'Product', name: full, sku: p.ma, image: DOMAIN + 'assets/img/san-pham/' + p.anh, description: p.moTa, color: p.tenMau, category: 'Áo polo đồng phục', brand: { '@type': 'Brand', name: 'Viettex Uniform' } }
   ];
-  out.push([p.slug + '.html', page({ title: `${p.ten.replace(/^./, c => c.toUpperCase())} ${p.ma} | Viettex Uniform`, desc: p.meta, body, schema, quote: quoteFor(p.ma) })]);
+  let html = page({ title: `${p.ten.replace(/^./, c => c.toUpperCase())} ${p.ma} | Viettex Uniform`, desc: p.meta, body, schema, quote: '' });
+  html = html.split('href="#bao-gia"').join(`href="${CONTACT}"`);
+  out.push([p.slug + '.html', html]);
 }
 
 for (const [f, html] of out) { fs.writeFileSync(path.join(ROOT, f), html); console.log('wrote', f, html.length); }

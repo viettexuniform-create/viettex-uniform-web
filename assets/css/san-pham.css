@@ -79,6 +79,13 @@
 .seo-article.collapsed { max-height: 460px; overflow: hidden; }
 .seo-article.collapsed::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(rgba(238,242,247,0), var(--bg-soft)); }
 .seo-toggle { text-align: center; margin-top: 18px; }
+.seo-article--short.collapsed { max-height: 230px; }
+.seo-lead { font-size: 1.02rem; }
+.seo-fig { margin: 14px auto 22px; max-width: 360px; text-align: center; }
+.seo-fig img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.seo-fig figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; font-style: italic; }
+.seo-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 640px; margin: 14px auto 22px; }
+.seo-figs .seo-fig { margin: 0; max-width: none; }
 .toc { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
 .toc strong { color: var(--navy); }
 .toc ol { margin: 8px 0 0; padding-left: 1.3em; columns: 2; column-gap: 32px; }

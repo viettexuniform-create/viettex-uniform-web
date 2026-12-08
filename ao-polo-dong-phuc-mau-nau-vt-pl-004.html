@@ -132,11 +132,31 @@
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Trang chủ</a></li><li><a href="san-pham.html">Sản phẩm</a></li><li><a href="xem-truoc-ao-polo.html">Áo polo đồng phục</a></li><li aria-current="page">VT-PL-004</li></ol></nav>
     <div class="pd">
-      <div class="pd-gallery">
-        <button type="button" class="pd-main" data-open="phong-anh" aria-label="Phóng to ảnh VT-PL-004">
-          <img src="assets/img/san-pham/ao-polo-dong-phuc-mau-nau-vt-pl-004.webp" alt="Áo polo đồng phục màu nâu phối viền navy đỏ ở cổ và tay áo, mẫu VT-PL-004 – nam và nữ" width="1060" height="1484" fetchpriority="high">
-          <span class="pd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-        </button>
+      <!-- KHUNG ẢNH 6 Ô: ảnh 2–6 đặt vào thư mục assets/img/san-pham/vt-pl-004/ tên 2.jpg … 6.jpg (xem README.txt trong thư mục) -->
+      <div class="pd-gallery" data-folder="assets/img/san-pham/vt-pl-004/" data-alt="Áo polo đồng phục màu nâu phối viền navy đỏ VT-PL-004">
+        <div class="pd-thumbs" role="tablist" aria-label="Ảnh sản phẩm">
+          <button type="button" class="pd-thumb is-active" role="tab" aria-selected="true" data-n="1" data-label="Ảnh chính"><img src="assets/img/san-pham/ao-polo-dong-phuc-mau-nau-vt-pl-004.webp" alt="" width="80" height="112"></button>
+          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="2" data-label="Áo nam – mặt trước"><span>2<small>Áo nam – mặt trước</small></span></button>
+          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="3" data-label="Áo nữ – mặt trước"><span>3<small>Áo nữ – mặt trước</small></span></button>
+          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="4" data-label="Mặt sau áo"><span>4<small>Mặt sau áo</small></span></button>
+          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="5" data-label="Cận cổ và bo tay"><span>5<small>Cận cổ và bo tay</small></span></button>
+          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="6" data-label="Cận chất vải, logo"><span>6<small>Cận chất vải, logo</small></span></button>
+        </div>
+        <div class="pd-stage">
+          <button type="button" class="pd-main" data-open="phong-anh" aria-label="Phóng to ảnh VT-PL-004">
+            <img src="assets/img/san-pham/ao-polo-dong-phuc-mau-nau-vt-pl-004.webp" alt="Áo polo đồng phục màu nâu phối viền navy đỏ ở cổ và tay áo, mẫu VT-PL-004 – nam và nữ" width="1060" height="1484" fetchpriority="high">
+            <span class="pd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+          </button>
+          <div class="pd-empty" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5L16 10 4 20"/><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+            <strong></strong>
+            <span>Ảnh đang được cập nhật</span>
+            <code></code>
+          </div>
+          <button type="button" class="pd-nav pd-prev" aria-label="Ảnh trước">‹</button>
+          <button type="button" class="pd-nav pd-next" aria-label="Ảnh sau">›</button>
+          <span class="pd-counter" aria-live="polite">1 / 6</span>
+        </div>
       </div>
 
       <div class="pd-info">

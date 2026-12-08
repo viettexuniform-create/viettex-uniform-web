@@ -30,6 +30,76 @@
     });
   }
 
+  // Khung ảnh 6 ô (trang chi tiết)
+  // Ảnh 2–6 lấy từ thư mục data-folder, tên 2.jpg … 6.jpg (nhận cả .webp, .png, .jpeg).
+  // Ô chưa có ảnh hiện khung "đang cập nhật"; thêm data-hide-empty vào .pd-gallery để ẩn các ô trống.
+  var gal = document.querySelector('.pd-gallery');
+  if (gal) {
+    var folder = gal.getAttribute('data-folder');
+    var altBase = gal.getAttribute('data-alt') || '';
+    var thumbs = [].slice.call(gal.querySelectorAll('.pd-thumb'));
+    var mainBtn = gal.querySelector('.pd-main');
+    var mainImg = mainBtn.querySelector('img');
+    var empty = gal.querySelector('.pd-empty');
+    var counter = gal.querySelector('.pd-counter');
+    var zoomImg = document.querySelector('#phong-anh img');
+    var srcs = thumbs.map(function (t) { var i = t.querySelector('img'); return i ? i.getAttribute('src') : null; });
+    var cur = 0;
+    var EXT = ['jpg', 'webp', 'png', 'jpeg'];
+
+    var show = function (idx) {
+      var list = thumbs.filter(function (t) { return !t.hidden; });
+      if (!list.length) return;
+      idx = (idx + list.length) % list.length;
+      var t = list[idx];
+      var k = thumbs.indexOf(t);
+      cur = idx;
+      thumbs.forEach(function (x) { var on = x === t; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      if (srcs[k]) {
+        mainImg.src = srcs[k];
+        mainImg.alt = altBase + ' – ' + t.getAttribute('data-label');
+        if (zoomImg) zoomImg.src = srcs[k];
+        mainBtn.hidden = false; empty.hidden = true;
+      } else {
+        empty.querySelector('strong').textContent = 'Ô ảnh ' + t.getAttribute('data-n') + ': ' + t.getAttribute('data-label');
+        empty.querySelector('code').textContent = folder + t.getAttribute('data-n') + '.jpg';
+        mainBtn.hidden = true; empty.hidden = false;
+      }
+      if (counter) counter.textContent = (idx + 1) + ' / ' + list.length;
+    };
+
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () { show(thumbs.filter(function (x) { return !x.hidden; }).indexOf(t)); });
+      if (!t.classList.contains('is-empty')) return;
+      var n = t.getAttribute('data-n');
+      var tryExt = function (e) {
+        if (e >= EXT.length) { if (gal.hasAttribute('data-hide-empty')) { t.hidden = true; show(0); } return; }
+        var probe = new Image();
+        var url = folder + n + '.' + EXT[e];
+        probe.onload = function () {
+          srcs[thumbs.indexOf(t)] = url;
+          t.classList.remove('is-empty');
+          t.innerHTML = '<img src="' + url + '" alt="" width="80" height="112">';
+          if (t.classList.contains('is-active')) show(cur);
+        };
+        probe.onerror = function () { tryExt(e + 1); };
+        probe.src = url;
+      };
+      tryExt(0);
+    });
+    gal.querySelector('.pd-prev').addEventListener('click', function () { show(cur - 1); });
+    gal.querySelector('.pd-next').addEventListener('click', function () { show(cur + 1); });
+    // Vuốt trên điện thoại
+    var x0 = null;
+    gal.querySelector('.pd-stage').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    gal.querySelector('.pd-stage').addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+
   // Mở / đóng hộp thoại (bảng size, phóng ảnh)
   document.querySelectorAll('[data-open]').forEach(function (btn) {
     var dlg = document.getElementById(btn.getAttribute('data-open'));

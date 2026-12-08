@@ -75,3 +75,11 @@ Thông tin doanh nghiệp lấy từ Google Sheet "Tổng hợp VIETTEX" (sheet 
 - Nhóm "đồng phục công sở", "may áo sơ mi đồng phục" → `dong-phuc-cong-so.html`
 - Nhóm chung "xưởng may đồng phục", "may đồng phục theo yêu cầu" → `index.html`
 - Muốn thêm trang đích mới (ví dụ áo polo): nhân bản `dong-phuc-cong-so.html`, đổi `<title>`, `description`, `canonical`, `h1`, nội dung, rồi thêm vào `sitemap.xml`.
+
+## Thêm ảnh cho trang chi tiết sản phẩm (khung 6 ảnh)
+Mỗi mẫu polo có thư mục riêng: `assets/img/san-pham/vt-pl-002/` … `vt-pl-005/` (xem `README.txt` trong từng thư mục).
+- Đặt ảnh tên `2.jpg` (áo nam – mặt trước), `3.jpg` (áo nữ – mặt trước), `4.jpg` (mặt sau), `5.jpg` (cận cổ và bo tay), `6.jpg` (cận chất vải, logo). Nhận cả .webp, .png.
+- Ảnh dọc tỷ lệ 5:7, khuyên dùng 1000 × 1400 px, dưới 300 KB.
+- Trang tự hiện ảnh, không cần sửa code. Ô chưa có ảnh hiện khung "Ảnh đang được cập nhật".
+- Khi đăng chính thức, nếu muốn ẩn các ô trống: thêm `data-hide-empty` vào thẻ `<div class="pd-gallery" ...>`.
+- Các trang danh mục/chi tiết polo được tạo bằng `node cong-cu/tao-trang-polo.js .` (sửa danh sách mẫu trong file rồi chạy lại).

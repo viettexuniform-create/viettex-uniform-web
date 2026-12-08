@@ -11,7 +11,7 @@ const quoteRaw = src.includes('quote-section') ? cut('<section class="section se
 const XEM_TRUOC = process.argv[3] === 'xem-truoc'; // node cong-cu/tao-trang-polo.js . xem-truoc => chỉ ghi xem-truoc-ao-polo.html
 const footer = cut('<footer class="footer">', '<script src="assets/js/main.js"');
 const DOMAIN = 'https://viettexuniform.vn/';
-const CAT_PREVIEW = 'ao-polo-dong-phuc.html'; // trang danh mục chính thức (trên menu)
+const CAT_PREVIEW = XEM_TRUOC ? 'xem-truoc-ao-polo.html' : 'ao-polo-dong-phuc.html'; // trang danh mục chính thức (trên menu)
 const HOT = '0904 673 188';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -26,12 +26,12 @@ const ICON = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
 };
-const C = { coban: '#1F3FC4', be: '#D9C3A3', nau: '#5A3214', navy: '#1C2A4A', trang: '#FFFFFF', do: '#D7262E' };
+const C = { coban: '#1F3FC4', be: '#D9C3A3', nau: '#5A3214', navy: '#1C2A4A', trang: '#FFFFFF', do: '#D7262E', xanhduong: '#2E5AA8', xanhtroi: '#6CC4E8', vang: '#F2B630', dodo: '#7D1F2B' };
 
 const products = [
   { ma: 'VT-PL-002', mau: 'coban', tenMau: 'Xanh coban', slug: 'ao-polo-dong-phuc-xanh-coban-vt-pl-002',
     ten: 'Áo polo đồng phục xanh coban phối viền trắng đỏ', anh: 'ao-polo-dong-phuc-xanh-coban-vt-pl-002.webp', w: 1060, h: 1484,
-    vien: 'Trắng – đỏ', dots: ['coban', 'trang', 'do'], cuc: 'cúc cùng màu thân áo',
+    vien: 'viền trắng – đỏ', dots: ['coban', 'trang', 'do'], cuc: 'cúc cùng màu thân áo',
     phoi: 'Nam phối quần kaki trắng, nữ phối chân váy trắng',
     phuHop: 'Cửa hàng bán lẻ, công ty công nghệ, sự kiện, team building',
     lead: 'Gam xanh coban tươi sáng, cổ và bo tay dệt sọc trắng – đỏ tạo điểm nhấn thể thao mà vẫn lịch sự. Một mẫu dùng chung cho đội ngũ nam và nữ, nổi bật ở cửa hàng và sự kiện.',
@@ -39,7 +39,7 @@ const products = [
     meta: 'Áo polo đồng phục xanh coban, cổ và bo tay phối sọc trắng đỏ, form nam nữ. Thêu in logo theo yêu cầu, thiết kế miễn phí, may mẫu duyệt trước. Gọi 0904 673 188.' },
   { ma: 'VT-PL-003', mau: 'be', tenMau: 'Be', slug: 'ao-polo-dong-phuc-mau-be-vt-pl-003',
     ten: 'Áo polo đồng phục màu be phối viền navy đỏ', anh: 'ao-polo-dong-phuc-mau-be-vt-pl-003.webp', w: 1060, h: 1484,
-    vien: 'Navy – trắng – đỏ', dots: ['be', 'navy', 'do'], cuc: 'cúc màu nâu gỗ',
+    vien: 'viền navy – trắng – đỏ', dots: ['be', 'navy', 'do'], cuc: 'cúc màu nâu gỗ',
     phoi: 'Nam phối quần kaki trắng, nữ phối chân váy trắng',
     phuHop: 'Quán cà phê, spa, showroom nội thất, văn phòng sáng tạo',
     lead: 'Màu be nhẹ nhàng, thanh lịch, cổ và bo tay phối sọc navy – trắng – đỏ, cúc nâu gỗ ấm áp. Hợp với không gian dịch vụ cần cảm giác gần gũi, tinh tế.',
@@ -47,7 +47,7 @@ const products = [
     meta: 'Áo polo đồng phục màu be, cổ và bo tay phối sọc navy đỏ, cúc nâu gỗ, form nam nữ. Thêu in logo, thiết kế miễn phí, may mẫu duyệt trước. Gọi 0904 673 188.' },
   { ma: 'VT-PL-004', mau: 'nau', tenMau: 'Nâu', slug: 'ao-polo-dong-phuc-mau-nau-vt-pl-004',
     ten: 'Áo polo đồng phục màu nâu phối viền navy đỏ', anh: 'ao-polo-dong-phuc-mau-nau-vt-pl-004.webp', w: 1060, h: 1484,
-    vien: 'Đỏ – navy – trắng', dots: ['nau', 'navy', 'do'], cuc: 'cúc màu nâu cùng tông',
+    vien: 'viền đỏ – navy – trắng', dots: ['nau', 'navy', 'do'], cuc: 'cúc màu nâu cùng tông',
     phoi: 'Nam phối quần kaki trắng, nữ phối chân váy kem',
     phuHop: 'Quán cà phê, nhà hàng, cửa hàng, kho xưởng',
     lead: 'Màu nâu trầm ấm, sang và ít lộ vết bẩn; viền cổ và bo tay dệt sọc đỏ – navy – trắng. Lựa chọn bền màu cho môi trường làm việc nhiều vận động.',
@@ -55,12 +55,48 @@ const products = [
     meta: 'Áo polo đồng phục màu nâu, cổ và bo tay phối sọc đỏ navy trắng, form nam nữ, phù hợp cà phê, nhà hàng. Thêu in logo, thiết kế miễn phí. Gọi 0904 673 188.' },
   { ma: 'VT-PL-005', mau: 'navy', tenMau: 'Xanh navy', slug: 'ao-polo-dong-phuc-xanh-navy-vt-pl-005',
     ten: 'Áo polo đồng phục xanh navy phối viền trắng đỏ', anh: 'ao-polo-dong-phuc-xanh-navy-vt-pl-005.webp', w: 1056, h: 1484,
-    vien: 'Trắng – đỏ', dots: ['navy', 'trang', 'do'], cuc: 'cúc cùng màu thân áo',
+    vien: 'viền trắng – đỏ', dots: ['navy', 'trang', 'do'], cuc: 'cúc cùng màu thân áo',
     phoi: 'Nam phối quần kaki navy, nữ phối quần jeans',
     phuHop: 'Văn phòng, ngân hàng, kỹ thuật, nhân viên kinh doanh',
     lead: 'Xanh navy chững chạc, chuyên nghiệp, cổ và bo tay dệt sọc trắng – đỏ cổ điển. Dễ phối với quần âu, kaki hay jeans – mặc được cả tuần.',
     moTa: 'Mẫu áo polo đồng phục VT-PL-005 sử dụng màu xanh navy – gam màu kinh điển của đồng phục doanh nghiệp vì vừa lịch sự vừa bền màu. Viền sọc trắng – đỏ ở cổ và bo tay tạo điểm nhấn tinh tế, giúp logo thêu ở ngực nổi rõ hơn. Áo dễ phối với quần âu, kaki hay jeans, phù hợp văn phòng, ngân hàng, đội ngũ kỹ thuật và kinh doanh.',
-    meta: 'Áo polo đồng phục xanh navy, cổ và bo tay phối sọc trắng đỏ, form nam nữ, lịch sự cho văn phòng, kỹ thuật. Thêu in logo, thiết kế miễn phí. Gọi 0904 673 188.' }
+    meta: 'Áo polo đồng phục xanh navy, cổ và bo tay phối sọc trắng đỏ, form nam nữ, lịch sự cho văn phòng, kỹ thuật. Thêu in logo, thiết kế miễn phí. Gọi 0904 673 188.' },
+  { ma: 'VT-PL-006', mau: 'navy', tenMau: 'Xanh navy', slug: 'ao-polo-dong-phuc-xanh-navy-co-trang-vt-pl-006', moi: true,
+    ten: 'Áo polo đồng phục xanh navy cổ trắng phối vai', anh: 'ao-polo-dong-phuc-xanh-navy-co-trang-vt-pl-006.webp', w: 1122, h: 1402,
+    vien: 'cổ trắng, sọc vai trắng', dots: ['navy', 'trang'], cuc: 'cúc trắng',
+    kieu: 'Polo cổ bẻ màu trắng, nẹp 2 cúc trắng, vai phối sọc trắng; tay bo cùng màu thân.',
+    phoi: 'Nam phối quần âu đen, nữ phối quần âu trắng',
+    phuHop: 'Văn phòng, công ty công nghệ, startup, nhân viên kinh doanh',
+    lead: 'Thân xanh navy đứng dáng, cổ bẻ trắng nổi bật và đường sọc trắng chạy dọc vai – vẻ hiện đại, gọn gàng cho dân văn phòng. Logo in hoặc thêu nhỏ ở ngực trái.',
+    moTa: 'Mẫu áo polo đồng phục VT-PL-006 kết hợp thân xanh navy với cổ bẻ màu trắng, tạo độ tương phản rõ nét quanh khuôn mặt. Đường sọc trắng mảnh chạy dọc vai giúp áo trông thể thao và hiện đại hơn polo trơn. Mẫu áo phù hợp văn phòng, công ty công nghệ và đội ngũ kinh doanh cần hình ảnh trẻ trung nhưng chỉn chu.',
+    meta: 'Áo polo đồng phục xanh navy cổ trắng, vai phối sọc trắng, form nam nữ cho văn phòng, công ty trẻ. Thêu in logo, thiết kế miễn phí. Gọi 0904 673 188.' },
+  { ma: 'VT-PL-007', mau: 'trang', tenMau: 'Trắng', slug: 'ao-polo-dong-phuc-trang-tay-raglan-xanh-vt-pl-007', moi: true,
+    ten: 'Áo polo đồng phục trắng tay raglan xanh dương', anh: 'ao-polo-dong-phuc-trang-tay-raglan-xanh-vt-pl-007.webp', w: 1069, h: 1472,
+    vien: 'tay raglan, cổ và nẹp xanh dương', dots: ['trang', 'xanhduong'], cuc: 'cúc trắng',
+    kieu: 'Polo tay raglan xanh dương, cổ bẻ và nẹp 2 cúc cùng màu tay, thân trắng.',
+    phoi: 'Nam phối quần âu đen, nữ phối chân váy đen',
+    phuHop: 'Câu lạc bộ, hội nhóm, team building, sự kiện, áo lớp',
+    lead: 'Thân trắng sáng, tay raglan xanh dương khỏe khoắn – kiểu phối màu thể thao, mặt trước rộng để in thêu tên đội và logo câu lạc bộ. Hợp với hội nhóm, sự kiện và áo lớp.',
+    moTa: 'Mẫu áo polo đồng phục VT-PL-007 dùng kiểu tay raglan (đường ráp chéo từ cổ xuống nách) màu xanh dương trên thân trắng, đồng bộ với cổ áo và nẹp cúc. Thiết kế tạo cảm giác năng động, cử động tay thoải mái, mặt trước thoáng để in thêu tên đội và logo. Mẫu phù hợp câu lạc bộ, hội nhóm, sự kiện và team building.',
+    meta: 'Áo polo đồng phục trắng tay raglan xanh dương, cổ và nẹp xanh, form nam nữ cho câu lạc bộ, sự kiện, team building. In thêu logo theo yêu cầu. Gọi 0904 673 188.' },
+  { ma: 'VT-PL-008', mau: 'xanhtroi', tenMau: 'Xanh da trời', slug: 'ao-polo-dong-phuc-xanh-da-troi-co-vang-vt-pl-008', moi: true,
+    ten: 'Áo polo đồng phục xanh da trời cổ vàng in hình', anh: 'ao-polo-dong-phuc-xanh-da-troi-co-vang-vt-pl-008.webp', w: 1070, h: 1470,
+    vien: 'cổ, nẹp và bo tay vàng', dots: ['xanhtroi', 'vang'], cuc: 'cúc trắng',
+    kieu: 'Polo cổ bẻ, nẹp 2 cúc; cổ, nẹp và bo tay màu vàng; mặt trước in hình minh họa theo chủ đề.',
+    phoi: 'Nam phối quần âu đen, nữ phối chân váy xếp ly đen',
+    phuHop: 'Trung tâm giáo dục, trại hè, sự kiện thiếu nhi, câu lạc bộ kỹ năng',
+    lead: 'Xanh da trời tươi mát phối cổ và bo tay vàng, mặt trước in hình minh họa sinh động theo chủ đề chương trình. Hợp với trung tâm giáo dục, trại hè và sự kiện thiếu nhi.',
+    moTa: 'Mẫu áo polo đồng phục VT-PL-008 nổi bật với gam xanh da trời kết hợp cổ, nẹp và bo tay màu vàng – cặp màu vui tươi, dễ gây chú ý. Mặt trước in hình minh họa và khẩu hiệu theo chủ đề, biến chiếc áo thành công cụ truyền thông cho chương trình. Mẫu phù hợp trung tâm giáo dục, trại hè, câu lạc bộ kỹ năng và sự kiện cho thiếu nhi.',
+    meta: 'Áo polo đồng phục xanh da trời cổ vàng, in hình minh họa theo chủ đề cho trung tâm giáo dục, trại hè, sự kiện. Thiết kế miễn phí. Gọi 0904 673 188.' },
+  { ma: 'VT-PL-009', mau: 'dodo', tenMau: 'Đỏ đô', slug: 'ao-polo-dong-phuc-do-do-vien-trang-vt-pl-009', moi: true,
+    ten: 'Áo polo đồng phục đỏ đô viền trắng thêu logo', anh: 'ao-polo-dong-phuc-do-do-vien-trang-vt-pl-009.webp', w: 1068, h: 1472,
+    vien: 'viền trắng ở cổ, nẹp và tay áo', dots: ['dodo', 'trang'], cuc: 'cúc cùng màu thân áo',
+    kieu: 'Polo cổ bẻ, nẹp 3 cúc cùng màu; cổ, mép nẹp và tay áo chạy viền trắng; logo thêu ở ngực trái.',
+    phoi: 'Nam phối quần kaki be, nữ phối chân váy xếp ly be',
+    phuHop: 'Trường học, sinh viên, câu lạc bộ, nhà hàng',
+    lead: 'Đỏ đô sang trọng với viền trắng mảnh ở cổ, nẹp và tay áo, logo thêu nổi ở ngực trái. Phối cùng quần kaki hoặc chân váy xếp ly màu be cho vẻ thanh lịch, đậm chất học đường.',
+    moTa: 'Mẫu áo polo đồng phục VT-PL-009 chọn tông đỏ đô trầm ấm – màu sang trọng, ít lộ bẩn và rất hợp với logo thêu chỉ vàng. Viền trắng mảnh chạy quanh cổ, mép nẹp và tay áo tạo đường nét gọn gàng, cổ điển. Mẫu phù hợp trường học, sinh viên, câu lạc bộ và nhà hàng muốn hình ảnh lịch sự, đồng bộ.',
+    meta: 'Áo polo đồng phục đỏ đô viền trắng, logo thêu ngực trái, form nam nữ cho trường học, sinh viên, câu lạc bộ. Thiết kế miễn phí. Gọi 0904 673 188.' }
 ];
 
 const GALLERY_SLOTS = [
@@ -78,7 +114,7 @@ const chips = [
   ['dong-phuc-nha-hang-khach-san.html', 'Nhà hàng – khách sạn – spa'], ['bao-ho-lao-dong.html', 'Bảo hộ lao động']
 ];
 
-const previewBar = XEM_TRUOC ? '<div class="preview-bar"><strong>BẢN XEM TRƯỚC CHỜ DUYỆT</strong> · Trang Áo polo đồng phục bản mới – trang đang chạy chưa thay đổi.</div>\n' : '';
+const previewBar = XEM_TRUOC ? '<div class="preview-bar"><strong>BẢN XEM TRƯỚC CHỜ DUYỆT</strong> · Trang này chưa có trên website chính thức – trang đang chạy chưa thay đổi.</div>\n' : '';
 
 function page({ title, desc, body, schema, quote, url, ogImage, extraScripts = '' }) {
   return `<!DOCTYPE html>
@@ -221,7 +257,7 @@ const catBody = `<section class="cat-top">
         <span class="cat-count" aria-live="polite">${products.length} mẫu</span>
         <div class="color-filter" role="group" aria-label="Lọc theo màu áo">
           <button type="button" class="cf" aria-pressed="true" data-mau="all">Tất cả</button>
-${products.map(p => `          <button type="button" class="cf" aria-pressed="false" data-mau="${p.mau}"><i style="background:${C[p.mau]}"></i>${p.tenMau}</button>`).join('\n')}
+${products.filter((p, i) => products.findIndex(o => o.mau === p.mau) === i).map(p => `          <button type="button" class="cf" aria-pressed="false" data-mau="${p.mau}"><i style="background:${C[p.mau]}"></i>${p.tenMau}</button>`).join('\n')}
         </div>
       </div>
       <div class="p-grid p-grid--tall">
@@ -295,7 +331,7 @@ const catSchema = [
     mainEntity: { '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + p.slug + '.html', name: p.ten + ' ' + p.ma })) } }
 ];
 const out = [];
-out.push([XEM_TRUOC ? 'xem-truoc-ao-polo.html' : CAT_PREVIEW, page({
+out.push([CAT_PREVIEW, page({
   title: 'Áo Polo Đồng Phục Nam Nữ – Mẫu Đẹp, Thêu In Logo | Viettex Uniform',
   desc: 'Mẫu áo polo đồng phục nam nữ đẹp cho công ty, cửa hàng, sự kiện. Đổi màu theo thương hiệu, thêu in logo, thiết kế miễn phí, may mẫu duyệt trước. Gọi 0904 673 188.',
   body: catBody, schema: catSchema, quote: '', url: CAT_PREVIEW, ogImage: 'assets/img/san-pham/' + products[products.length - 1].anh
@@ -303,7 +339,8 @@ out.push([XEM_TRUOC ? 'xem-truoc-ao-polo.html' : CAT_PREVIEW, page({
 
 /* ======================= TRANG CHI TIẾT ======================= */
 for (const p of products) {
-  const others = products.filter(o => o !== p);
+  const idx = products.indexOf(p);
+  const others = [1, 2, 3, 4].map(k => products[(idx + k) % products.length]);
   const pc = [['index.html', 'Trang chủ'], ['san-pham.html', 'Sản phẩm'], [CAT_PREVIEW, 'Áo polo đồng phục'], [p.slug + '.html', p.ma]];
   const full = `${p.ten} ${p.ma}`;
   const CONTACT = `lien-he.html?mau=${p.ma}#bao-gia`;
@@ -346,13 +383,13 @@ ${GALLERY_SLOTS.map(s => `          <button type="button" class="pd-thumb is-emp
         </ul>
         <dl class="pd-specs">
           <div><dt>Chất liệu</dt><dd><span class="todo">Cá sấu CVC</span> (tùy chọn: cá sấu TC, cá sấu poly, cotton)</dd></div>
-          <div><dt>Kiểu dáng</dt><dd>Polo cổ bẻ, nẹp 3 cúc, ${p.cuc}; cổ và bo tay dệt sọc. Nam form suông vừa, nữ form ôm nhẹ.</dd></div>
-          <div><dt>Màu sắc</dt><dd><span class="sw" aria-hidden="true">${p.dots.map(k => `<i style="background:${C[k]}"></i>`).join('')}</span>${p.tenMau} phối viền ${p.vien.toLowerCase()} (nhận đổi màu theo thương hiệu)</dd></div>
+          <div><dt>Kiểu dáng</dt><dd>${p.kieu || `Polo cổ bẻ, nẹp 3 cúc, ${p.cuc}; cổ và bo tay dệt sọc.`} Nam form suông vừa, nữ form ôm nhẹ.</dd></div>
+          <div><dt>Màu sắc</dt><dd><span class="sw" aria-hidden="true">${p.dots.map(k => `<i style="background:${C[k]}"></i>`).join('')}</span>${p.tenMau} phối ${p.vien} (nhận đổi màu theo thương hiệu)</dd></div>
           <div><dt>Phù hợp</dt><dd>${p.phuHop}</dd></div>
           <div><dt>Thông tin người mẫu</dt><dd class="todo">Nam size …, nữ size …</dd></div>
         </dl>
         <div class="pd-colors">
-          <p>Màu khác của mẫu polo phối viền: <span>${products.length} màu</span></p>
+          <p>Các mẫu polo khác: <span>${products.length} mẫu</span></p>
           <ul>${products.map(o => `<li><a href="${o.slug}.html"${o === p ? ' aria-current="page"' : ''} title="${o.tenMau} – ${o.ma}"><img src="assets/img/san-pham/${o.anh}" alt="${o.tenMau} ${o.ma}" width="62" height="78" loading="lazy"></a></li>`).join('')}</ul>
         </div>
         <button type="button" class="size-btn" data-open="bang-size">${ICON.ruler}Hướng dẫn chọn size áo polo</button>
@@ -376,8 +413,8 @@ ${GALLERY_SLOTS.map(s => `          <button type="button" class="pd-thumb is-emp
     <div class="pd-detail-body">
       <h3>${esc(full)}</h3>
       <ul>
-        <li><strong>Màu sắc:</strong> ${p.tenMau} phối viền ${p.vien.toLowerCase()} (tùy chọn).</li>
-        <li><strong>Kiểu dáng:</strong> polo cổ bẻ, nẹp 3 cúc; nam form suông, nữ form ôm nhẹ.</li>
+        <li><strong>Màu sắc:</strong> ${p.tenMau} phối ${p.vien} (tùy chọn).</li>
+        <li><strong>Kiểu dáng:</strong> ${p.kieu ? p.kieu.replace(/\.$/, '').replace(/^./, c => c.toLowerCase()) : 'polo cổ bẻ, nẹp 3 cúc'}; nam form suông, nữ form ôm nhẹ.</li>
         <li><strong>Chất liệu:</strong> <span class="todo">cá sấu CVC</span>, TC, poly, cotton (tùy chọn).</li>
       </ul>
       <p>${esc(p.moTa.split('. ').slice(0, 2).join('. ').replace(/.?$/, '.'))}</p>
@@ -416,7 +453,7 @@ ${others.map(o => card(o, false)).join('\n')}
   ];
   let html = page({ title: `${p.ten.replace(/^./, c => c.toUpperCase())} ${p.ma} | Viettex Uniform`, desc: p.meta, body, schema, quote: '', url: p.slug + '.html', ogImage: 'assets/img/san-pham/' + p.anh });
   html = html.split('href="#bao-gia"').join(`href="${CONTACT}"`);
-  out.push([p.slug + '.html', html]);
+  if (!XEM_TRUOC || p.moi) out.push([p.slug + '.html', html]);
 }
 
-for (const [f, html] of (XEM_TRUOC ? out.slice(0, 1) : out)) { fs.writeFileSync(path.join(ROOT, f), html); console.log('wrote', f, html.length); }
+for (const [f, html] of out) { fs.writeFileSync(path.join(ROOT, f), html); console.log('wrote', f, html.length); }

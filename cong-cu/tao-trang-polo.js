@@ -7,7 +7,8 @@ const cut = (a, b) => { const i = src.indexOf(a); const j = src.indexOf(b, i); i
 
 const headAssets = cut('  <link rel="icon"', '  <!-- TODO Google Ads').replace(/\s*<link rel="stylesheet" href="assets\/css\/san-pham\.css">/, '').replace(/\s*$/, '\n');
 let header = cut('<a class="skip-link"', '<main id="main">').replace(/ aria-current="page"/g, '');
-const quoteRaw = cut('<section class="section section--soft quote-section">', '</main>');
+const quoteRaw = src.includes('quote-section') ? cut('<section class="section section--soft quote-section">', '</main>') : '';
+const XEM_TRUOC = process.argv[3] === 'xem-truoc'; // node cong-cu/tao-trang-polo.js . xem-truoc => chỉ ghi xem-truoc-ao-polo.html
 const footer = cut('<footer class="footer">', '<script src="assets/js/main.js"');
 const DOMAIN = 'https://viettexuniform.vn/';
 const CAT_PREVIEW = 'ao-polo-dong-phuc.html'; // trang danh mục chính thức (trên menu)
@@ -77,7 +78,7 @@ const chips = [
   ['dong-phuc-nha-hang-khach-san.html', 'Nhà hàng – khách sạn – spa'], ['bao-ho-lao-dong.html', 'Bảo hộ lao động']
 ];
 
-const previewBar = ''; // đã duyệt 08/12/2026 – không còn thanh "bản xem trước"
+const previewBar = XEM_TRUOC ? '<div class="preview-bar"><strong>BẢN XEM TRƯỚC CHỜ DUYỆT</strong> · Trang Áo polo đồng phục bản mới – trang đang chạy chưa thay đổi.</div>\n' : '';
 
 function page({ title, desc, body, schema, quote, url, ogImage, extraScripts = '' }) {
   return `<!DOCTYPE html>
@@ -88,7 +89,7 @@ function page({ title, desc, body, schema, quote, url, ogImage, extraScripts = '
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${DOMAIN}${url}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="${XEM_TRUOC ? 'noindex, nofollow' : 'index, follow'}">
   <meta name="theme-color" content="#0C284C">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
@@ -162,9 +163,8 @@ const SIZE_TABLES = `
 const catBody = `<section class="cat-top">
   <div class="container">
     ${crumbs(catCrumbs)}
-    <div class="cat-title">
-      <h1>Áo polo đồng phục</h1>
-      <p>Mẫu áo polo nam nữ cho công ty, cửa hàng, sự kiện – đổi màu theo nhận diện thương hiệu, thêu in logo theo yêu cầu.</p>
+    <div class="cat-title cat-title--center">
+      <h1>Đồng phục áo polo</h1>
     </div>
     <nav class="cat-chips" aria-label="Danh mục sản phẩm">${chips.map(c => `<a href="${c[0]}"${c[0] === CAT_PREVIEW ? ' aria-current="page"' : ''}>${c[1]}</a>`).join('')}</nav>
   </div>
@@ -201,7 +201,7 @@ const catBody = `<section class="cat-top">
 ${products.map(p => `          <button type="button" class="cf" aria-pressed="false" data-mau="${p.mau}"><i style="background:${C[p.mau]}"></i>${p.tenMau}</button>`).join('\n')}
         </div>
       </div>
-      <div class="p-grid">
+      <div class="p-grid p-grid--tall">
 ${products.map(p => card(p)).join('\n')}
 ${[1, 2, 3, 4].map(() => slot).join('\n')}
       </div>
@@ -213,95 +213,6 @@ ${[1, 2, 3, 4].map(() => slot).join('\n')}
     </div>
   </div>
 </section>
-
-<section class="section section--soft">
-  <div class="container">
-    <div class="seo-article prose collapsed" id="bai-viet">
-      <h2>Áo polo đồng phục – lịch sự, năng động, dễ nhận diện</h2>
-      <p><strong>Áo polo đồng phục</strong> cân bằng giữa vẻ chỉn chu của sơ mi và sự thoải mái của áo thun. Dưới đây là những điều nên biết về kiểu dáng, chất liệu, màu sắc và cách thêu in logo trước khi đặt may áo polo cho công ty, cửa hàng hay sự kiện.</p>
-      <div class="toc"><strong>Nội dung chính</strong>
-        <ol><li>Áo polo đồng phục là gì?</li><li>Vì sao nên chọn polo làm đồng phục</li><li>Bảng giá may áo polo đồng phục</li><li>Chất liệu vải may polo</li><li>Form áo nam và nữ</li><li>Gợi ý phối màu áo và viền cổ</li><li>Thêu hay in logo?</li><li>Bảng size áo polo</li><li>Quy trình đặt may</li><li>Kinh nghiệm tiết kiệm chi phí</li></ol>
-      </div>
-
-      <h2>Áo polo đồng phục là gì?</h2>
-      <p>Áo polo là kiểu áo thun có cổ bẻ giống sơ mi, nẹp cài 2–3 cúc và tay ngắn có bo. Khi được may đồng bộ về màu sắc, kiểu dáng và gắn logo của một tập thể, áo polo trở thành đồng phục giúp nhận diện doanh nghiệp, cửa hàng, trường học hay câu lạc bộ.</p>
-
-      <h2>Vì sao nhiều doanh nghiệp chọn polo làm đồng phục?</h2>
-      <h3>Lịch sự nhưng vẫn năng động</h3>
-      <p>Cổ bẻ và nẹp cúc giữ vẻ chỉn chu khi gặp khách hàng, trong khi vải dệt kim co giãn giúp người mặc thoải mái vận động cả ngày.</p>
-      <h3>Một mẫu cho nhiều môi trường</h3>
-      <p>Polo phù hợp văn phòng, showroom, cửa hàng, nhân viên kỹ thuật, sự kiện và team building – doanh nghiệp không cần may nhiều loại đồng phục.</p>
-      <h3>Quảng bá thương hiệu</h3>
-      <p>Màu áo theo bộ nhận diện, viền cổ phối màu và logo thêu sắc nét giúp khách hàng nhớ thương hiệu mỗi khi gặp nhân viên của bạn.</p>
-      <h3>Dễ mặc, dễ giặt, chi phí hợp lý</h3>
-      <p>Áo polo ít nhăn, không cần là kỹ như sơ mi và có chi phí may thấp hơn, phù hợp đơn số lượng lớn.</p>
-
-      <h2>Bảng giá may áo polo đồng phục</h2>
-      <p>Đơn giá phụ thuộc chất liệu, số lượng, kiểu phối viền và số vị trí thêu in logo. Viettex báo giá theo từng đơn để bạn chủ động ngân sách.</p>
-      <table>
-        <thead><tr><th>Số lượng</th><th>Cá sấu CVC</th><th>Cá sấu TC</th><th>Cá sấu poly</th><th>Cotton 100%</th></tr></thead>
-        <tbody>
-          <tr><td>20 – 99 áo</td><td>Liên hệ</td><td>Liên hệ</td><td>Liên hệ</td><td>Liên hệ</td></tr>
-          <tr><td>100 – 299 áo</td><td>Liên hệ</td><td>Liên hệ</td><td>Liên hệ</td><td>Liên hệ</td></tr>
-          <tr><td>Từ 300 áo</td><td>Liên hệ</td><td>Liên hệ</td><td>Liên hệ</td><td>Liên hệ</td></tr>
-        </tbody>
-      </table>
-
-      <h2>Chất liệu vải may áo polo đồng phục</h2>
-      <table>
-        <thead><tr><th>Chất liệu</th><th>Ưu điểm</th><th>Nên dùng cho</th></tr></thead>
-        <tbody>
-          <tr><td>Cá sấu CVC</td><td>Tỷ lệ cotton cao: mềm, thấm hút, đứng form</td><td>Polo văn phòng, cửa hàng</td></tr>
-          <tr><td>Cá sấu TC</td><td>Nhiều polyester: bền màu, ít nhăn, giá tốt</td><td>Đơn số lượng lớn</td></tr>
-          <tr><td>Cá sấu poly / mè</td><td>Nhẹ, nhanh khô, bền màu</td><td>Nhà máy, sự kiện ngoài trời</td></tr>
-          <tr><td>Cotton 100%</td><td>Mềm, mát, thấm hút tốt</td><td>Môi trường ít vận động</td></tr>
-        </tbody>
-      </table>
-
-      <h2>Form áo polo nam và nữ</h2>
-      <p>Cùng một mẫu, Viettex may hai form riêng: <strong>áo nam form suông vừa người</strong>, vai và thân thẳng; <strong>áo nữ form ôm nhẹ</strong>, chiết eo tôn dáng. Nhờ vậy cả tập thể đồng bộ mà mỗi người đều mặc vừa vặn – như các mẫu VT-PL-002 đến VT-PL-005 ở trên.</p>
-
-      <h2>Gợi ý phối màu áo và viền cổ</h2>
-      <table>
-        <thead><tr><th>Màu thân áo</th><th>Viền cổ – bo tay</th><th>Phong cách</th><th>Gợi ý ngành</th></tr></thead>
-        <tbody>
-${products.map(p => `          <tr><td><a href="${p.slug}.html">${p.tenMau} (${p.ma})</a></td><td>${p.vien}</td><td>${{ coban: 'Tươi sáng, nổi bật', be: 'Nhẹ nhàng, thanh lịch', nau: 'Ấm, sang, ít lộ bẩn', navy: 'Chững chạc, chuyên nghiệp' }[p.mau]}</td><td>${p.phuHop}</td></tr>`).join('\n')}
-        </tbody>
-      </table>
-      <p>Viền cổ và bo tay dệt sọc là chi tiết nhỏ nhưng tạo khác biệt lớn: chỉ cần đổi màu sọc theo màu logo, áo polo trơn đã trở thành đồng phục mang dấu ấn riêng.</p>
-
-      <h2>Thêu hay in logo trên áo polo?</h2>
-      <ul>
-        <li><strong>Thêu vi tính:</strong> sang, bền, hợp logo nhỏ ở ngực trái và tay áo.</li>
-        <li><strong>In lụa:</strong> màu tươi, chi phí tốt cho đơn lớn, hợp hình in lớn sau lưng.</li>
-        <li><strong>In chuyển nhiệt:</strong> in được logo nhiều màu, chi tiết nhỏ, hợp đơn số lượng ít.</li>
-      </ul>
-
-      <h2>Bảng size áo polo tham khảo</h2>
-      <p class="todo">Số liệu theo chuẩn phổ biến – cần thay bằng bảng size thực tế của xưởng Viettex.</p>
-      ${SIZE_TABLES}
-
-      <h2>Quy trình đặt may áo polo đồng phục</h2>
-      <ol>
-        <li><strong>Tư vấn:</strong> tiếp nhận số lượng, ngân sách, thời gian cần hàng.</li>
-        <li><strong>Thiết kế:</strong> lên mẫu theo màu và logo thương hiệu – miễn phí.</li>
-        <li><strong>Báo giá &amp; hợp đồng:</strong> chốt chất liệu, đơn giá, tiến độ, xuất hóa đơn VAT.</li>
-        <li><strong>May mẫu:</strong> may mẫu thật để duyệt form, màu và vị trí logo.</li>
-        <li><strong>Sản xuất:</strong> cắt – may – thêu in – kiểm tra chất lượng.</li>
-        <li><strong>Giao hàng:</strong> đóng gói theo size hoặc phòng ban, giao tận nơi.</li>
-      </ol>
-
-      <h2>Kinh nghiệm may áo polo đồng phục tiết kiệm chi phí</h2>
-      <ul>
-        <li>Gom đơn đồng phục hằng ngày và áo sự kiện để có đơn giá tốt hơn.</li>
-        <li>Chọn 1–2 vị trí logo chính thay vì thêu in nhiều chỗ.</li>
-        <li>Dùng màu vải có sẵn, chỉ phối màu ở viền cổ và bo tay để tạo khác biệt.</li>
-        <li>Lấy danh sách size trước khi đặt để hạn chế may thừa, may thiếu.</li>
-      </ul>
-    </div>
-    <div class="seo-toggle"><button type="button" class="btn btn--outline" aria-expanded="false" aria-controls="bai-viet">Xem thêm nội dung</button></div>
-  </div>
-</section>
 `;
 
 const catSchema = [
@@ -310,11 +221,11 @@ const catSchema = [
     mainEntity: { '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + p.slug + '.html', name: p.ten + ' ' + p.ma })) } }
 ];
 const out = [];
-out.push([CAT_PREVIEW, page({
+out.push([XEM_TRUOC ? 'xem-truoc-ao-polo.html' : CAT_PREVIEW, page({
   title: 'Áo Polo Đồng Phục Nam Nữ – Mẫu Đẹp, Thêu In Logo | Viettex Uniform',
   desc: 'Mẫu áo polo đồng phục nam nữ đẹp cho công ty, cửa hàng, sự kiện. Đổi màu theo thương hiệu, thêu in logo, thiết kế miễn phí, may mẫu duyệt trước. Gọi 0904 673 188.',
-  body: catBody, schema: catSchema, quote: quoteFor(null), url: CAT_PREVIEW, ogImage: 'assets/img/san-pham/' + products[products.length - 1].anh
-})]);
+  body: catBody, schema: catSchema, quote: '', url: CAT_PREVIEW, ogImage: 'assets/img/san-pham/' + products[products.length - 1].anh
+}).split('href="#bao-gia"').join('href="lien-he.html#bao-gia"')]);
 
 /* ======================= TRANG CHI TIẾT ======================= */
 for (const p of products) {
@@ -434,4 +345,4 @@ ${others.map(o => card(o, false)).join('\n')}
   out.push([p.slug + '.html', html]);
 }
 
-for (const [f, html] of out) { fs.writeFileSync(path.join(ROOT, f), html); console.log('wrote', f, html.length); }
+for (const [f, html] of (XEM_TRUOC ? out.slice(0, 1) : out)) { fs.writeFileSync(path.join(ROOT, f), html); console.log('wrote', f, html.length); }

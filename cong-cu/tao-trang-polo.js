@@ -146,6 +146,29 @@ function card(p, badge = true) {
 }
 const slot = `        <div class="p-slot" aria-hidden="true">${ICON.plus}<strong>Mẫu mới sắp cập nhật</strong><span>Vị trí dành cho thiết kế tiếp theo</span></div>`;
 
+/* Dải "Sản phẩm đã xem" (điền bằng san-pham.js từ lịch sử xem) và "Sản phẩm liên quan" trước chân trang */
+const RELATED = [
+  ['dong-phuc-cong-so.html', 'cong-so-so-mi-nam.jpg', 'Áo sơ mi đồng phục công sở nam'],
+  ['dong-phuc-cong-so.html', 'cong-so-so-mi-nu.jpg', 'Áo sơ mi đồng phục công sở nữ'],
+  ['dong-phuc-cong-so.html', 'cong-so-vest.jpg', 'Vest đồng phục công sở nam nữ'],
+  ['dong-phuc-cong-so.html', 'cong-so-quan-vay.jpg', 'Quần âu và chân váy công sở'],
+  ['dong-phuc-nha-hang-khach-san.html', 'dong-phuc-dich-vu.jpg', 'Đồng phục nhà hàng – khách sạn – spa'],
+  ['bao-ho-lao-dong.html', 'bao-ho-lao-dong.jpg', 'Quần áo bảo hộ lao động'],
+  ['dong-phuc-sinh-vien.html', 'dong-phuc-sinh-vien.jpg', 'Áo lớp – đồng phục sinh viên'],
+  ['dong-phuc-hoc-sinh.html', 'dong-phuc-hoc-sinh.jpg', 'Đồng phục học sinh']
+];
+const stripSec = (id, title, cards, hidden = false) => `<section class="seen-sec" id="${id}" aria-labelledby="${id}-tieu-de"${hidden ? ' data-seen hidden' : ''}>
+  <div class="container">
+    <div class="seen-head">
+      <h2 class="seen-title" id="${id}-tieu-de">${title}</h2>
+      <div class="seen-nav"><button type="button" class="seen-prev" aria-label="Xem mục trước">‹</button><button type="button" class="seen-next" aria-label="Xem mục tiếp">›</button></div>
+    </div>
+    <div class="seen-strip">
+${cards}
+    </div>
+  </div>
+</section>`;
+
 /* ======================= TRANG DANH MỤC ======================= */
 const catCrumbs = [['index.html', 'Trang chủ'], ['san-pham.html', 'Sản phẩm'], [CAT_PREVIEW, 'Áo polo đồng phục']];
 const SIZE_TABLES = `
@@ -262,6 +285,8 @@ ${[1, 2, 3, 4].map(() => slot).join('\n')}
     <div class="seo-toggle"><button type="button" class="btn btn--outline" aria-expanded="false" aria-controls="bai-viet">Xem thêm nội dung</button></div>
   </div>
 </section>
+${stripSec('da-xem', 'Sản phẩm đã xem', '', true)}
+${stripSec('lien-quan', 'Sản phẩm liên quan', RELATED.map(r => `        <a class="seen-card" href="${r[0]}"><span class="seen-img"><img src="assets/img/${r[1]}" alt="${esc(r[2])}" width="1000" height="750" loading="lazy"></span><span class="seen-name">${esc(r[2])}</span></a>`).join('\n'))}
 `;
 
 const catSchema = [

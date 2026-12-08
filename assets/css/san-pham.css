@@ -207,3 +207,25 @@
 .pd-similar .pd-detail-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .pd-similar .pd-detail-title a { font-size: .82rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--navy-2); }
 .pd-similar .pd-detail-title a:hover { color: var(--navy); }
+
+/* Sản phẩm đã xem / Sản phẩm liên quan – dải trượt ngang trước chân trang */
+.seen-sec { padding: 36px 0 8px; }
+.seen-sec + .seen-sec { padding-top: 20px; }
+.seen-sec:last-of-type { padding-bottom: 64px; }
+.seen-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.seen-title { font-size: clamp(1.2rem, 2vw, 1.5rem); margin: 0; text-transform: uppercase; letter-spacing: .03em; }
+.seen-nav { display: flex; gap: 8px; }
+.seen-nav[hidden] { display: none; }
+.seen-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.seen-nav button:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.seen-strip { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 18px) / 5); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.seen-strip::-webkit-scrollbar { display: none; }
+.seen-card { scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; color: var(--navy); }
+.seen-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--bg-soft); }
+.seen-card--sp .seen-img { aspect-ratio: 5 / 7; }
+.seen-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .4s; }
+.seen-card:hover .seen-img img { transform: scale(1.05); }
+.seen-name { font-size: .84rem; font-weight: 700; line-height: 1.4; text-transform: uppercase; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.seen-card:hover .seen-name { color: var(--navy-2); }
+@media (max-width: 900px) { .seen-strip { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; } }
+@media (max-width: 640px) { .seen-strip { grid-auto-columns: 44%; gap: 12px; } .seen-nav { display: none; } .seen-name { font-size: .76rem; } }

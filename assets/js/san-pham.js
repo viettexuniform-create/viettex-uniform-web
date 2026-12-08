@@ -100,6 +100,44 @@
     });
   }
 
+  // Sản phẩm đã xem: trang chi tiết ghi lại (tối đa 10 mẫu, lưu trên trình duyệt của khách)
+  var KEY = 'viettex-da-xem';
+  var readSeen = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  if (gal) {
+    try {
+      var h1 = document.querySelector('.pd-info h1, main h1');
+      var first = gal.querySelector('.pd-thumb img');
+      var u = location.pathname.split('/').pop();
+      if (h1 && first && u) {
+        var list = readSeen().filter(function (x) { return x.u !== u; });
+        list.unshift({ u: u, t: h1.textContent.trim(), i: first.getAttribute('src') });
+        localStorage.setItem(KEY, JSON.stringify(list.slice(0, 10)));
+      }
+    } catch (e) { /* trình duyệt chặn lưu trữ: bỏ qua */ }
+  }
+  var seenSec = document.querySelector('[data-seen]');
+  if (seenSec) {
+    var seen = readSeen();
+    if (seen.length) {
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      seenSec.querySelector('.seen-strip').innerHTML = seen.map(function (x) {
+        return '<a class="seen-card seen-card--sp" href="' + esc(x.u) + '"><span class="seen-img"><img src="' + esc(x.i) + '" alt="' + esc(x.t) + '" width="1060" height="1484" loading="lazy"></span><span class="seen-name">' + esc(x.t) + '</span></a>';
+      }).join('');
+      seenSec.hidden = false;
+    }
+  }
+  // Nút ‹ › của các dải sản phẩm (ẩn khi không cần cuộn)
+  document.querySelectorAll('.seen-sec').forEach(function (sec) {
+    var strip = sec.querySelector('.seen-strip');
+    var nav = sec.querySelector('.seen-nav');
+    var step = function (d) { strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: 'smooth' }); };
+    sec.querySelector('.seen-prev').addEventListener('click', function () { step(-1); });
+    sec.querySelector('.seen-next').addEventListener('click', function () { step(1); });
+    var upd = function () { nav.hidden = strip.scrollWidth <= strip.clientWidth + 2; };
+    upd();
+    window.addEventListener('resize', upd);
+  });
+
   // Mở / đóng hộp thoại (bảng size, phóng ảnh)
   document.querySelectorAll('[data-open]').forEach(function (btn) {
     var dlg = document.getElementById(btn.getAttribute('data-open'));

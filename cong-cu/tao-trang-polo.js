@@ -2,15 +2,15 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = process.argv[2];
-const src = fs.readFileSync(path.join(ROOT, 'ao-polo-dong-phuc.html'), 'utf8');
+const src = fs.readFileSync(path.join(ROOT, 'ao-polo-dong-phuc.html'), 'utf8').replace(/\r\n/g, '\n');
 const cut = (a, b) => { const i = src.indexOf(a); const j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('missing ' + a); return src.slice(i, j); };
 
-const headAssets = cut('  <link rel="icon"', '  <!-- TODO Google Ads');
+const headAssets = cut('  <link rel="icon"', '  <!-- TODO Google Ads').replace(/\s*<link rel="stylesheet" href="assets\/css\/san-pham\.css">/, '').replace(/\s*$/, '\n');
 let header = cut('<a class="skip-link"', '<main id="main">').replace(/ aria-current="page"/g, '');
 const quoteRaw = cut('<section class="section section--soft quote-section">', '</main>');
 const footer = cut('<footer class="footer">', '<script src="assets/js/main.js"');
 const DOMAIN = 'https://viettexuniform.vn/';
-const CAT_PREVIEW = 'xem-truoc-ao-polo.html';
+const CAT_PREVIEW = 'ao-polo-dong-phuc.html'; // trang danh mục chính thức (trên menu)
 const HOT = '0904 673 188';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -77,9 +77,9 @@ const chips = [
   ['dong-phuc-nha-hang-khach-san.html', 'Nhà hàng – khách sạn – spa'], ['bao-ho-lao-dong.html', 'Bảo hộ lao động']
 ];
 
-const previewBar = '<div class="preview-bar"><strong>BẢN XEM TRƯỚC CHỜ DUYỆT</strong> · Trang này chưa có trên menu website. Ô viền nét đứt màu nâu = thông tin Viettex cần xác nhận.</div>\n';
+const previewBar = ''; // đã duyệt 08/12/2026 – không còn thanh "bản xem trước"
 
-function page({ title, desc, body, schema, quote, extraScripts = '' }) {
+function page({ title, desc, body, schema, quote, url, ogImage, extraScripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -87,16 +87,22 @@ function page({ title, desc, body, schema, quote, extraScripts = '' }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
-  <!-- BẢN XEM TRƯỚC: khi duyệt xong đổi thành "index, follow" và thêm canonical -->
-  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="${DOMAIN}${url}">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0C284C">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="Viettex Uniform">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${DOMAIN}${url}">
+  <meta property="og:image" content="${DOMAIN}${ogImage || 'assets/img/og-image.jpg'}">
+  <meta name="twitter:card" content="summary_large_image">
 
 ${headAssets}  <link rel="stylesheet" href="assets/css/san-pham.css">
+
+  <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của bạn vào đây -->
+
   <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }, null, 2)}
   </script>
@@ -307,7 +313,7 @@ const out = [];
 out.push([CAT_PREVIEW, page({
   title: 'Áo Polo Đồng Phục Nam Nữ – Mẫu Đẹp, Thêu In Logo | Viettex Uniform',
   desc: 'Mẫu áo polo đồng phục nam nữ đẹp cho công ty, cửa hàng, sự kiện. Đổi màu theo thương hiệu, thêu in logo, thiết kế miễn phí, may mẫu duyệt trước. Gọi 0904 673 188.',
-  body: catBody, schema: catSchema, quote: quoteFor(null)
+  body: catBody, schema: catSchema, quote: quoteFor(null), url: CAT_PREVIEW, ogImage: 'assets/img/san-pham/' + products[products.length - 1].anh
 })]);
 
 /* ======================= TRANG CHI TIẾT ======================= */
@@ -423,7 +429,7 @@ ${others.map(o => card(o, false)).join('\n')}
     crumbSchema(pc),
     { '@type': 'Product', name: full, sku: p.ma, image: DOMAIN + 'assets/img/san-pham/' + p.anh, description: p.moTa, color: p.tenMau, category: 'Áo polo đồng phục', brand: { '@type': 'Brand', name: 'Viettex Uniform' } }
   ];
-  let html = page({ title: `${p.ten.replace(/^./, c => c.toUpperCase())} ${p.ma} | Viettex Uniform`, desc: p.meta, body, schema, quote: '' });
+  let html = page({ title: `${p.ten.replace(/^./, c => c.toUpperCase())} ${p.ma} | Viettex Uniform`, desc: p.meta, body, schema, quote: '', url: p.slug + '.html', ogImage: 'assets/img/san-pham/' + p.anh });
   html = html.split('href="#bao-gia"').join(`href="${CONTACT}"`);
   out.push([p.slug + '.html', html]);
 }

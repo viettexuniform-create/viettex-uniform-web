@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = process.argv[2];
 const XEM_TRUOC = process.argv[3] === 'xem-truoc';
+const CHI = process.argv.slice(XEM_TRUOC ? 4 : 3); // giới hạn danh mục cần ghi, ví dụ: . xem-truoc dong-phuc-mam-non
 const src = fs.readFileSync(path.join(ROOT, 'ao-polo-dong-phuc.html'), 'utf8').replace(/\r\n/g, '\n');
 const cut = (a, b) => { const i = src.indexOf(a); const j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('missing ' + a); return src.slice(i, j); };
 const headAssets = cut('  <link rel="icon"', '  <!-- TODO Google Ads').replace(/\s*<link rel="stylesheet" href="assets\/css\/san-pham\.css">/, '').replace(/\s*$/, '\n');
@@ -15,16 +16,61 @@ const footer = cut('<footer class="footer">', '<script src="assets/js/main.js"')
 const DOMAIN = 'https://viettexuniform.vn/';
 const HOT = '0904 673 188';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 const ICON = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>'
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>',
+  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.5L16 10 4 20"/><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>',
+  medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>',
+  ruler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.3 8.7l-6-6a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4zM7.5 10.5l2 2M10.5 7.5l2 2M13.5 4.5l2 2M4.5 13.5l2 2"/></svg>',
+  zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
 };
+
+/* ---------- Mẫu sản phẩm theo danh mục ----------
+   Trường: ma, mau (khóa lọc màu), mauHex, tenMau, slug, ten, anh (trong assets/img/san-pham/), w, h,
+           kieu, phoi, phuHop, lead, moTa, meta, chatLieu */
+const MAM_NON = [
+  { ma: 'VT-MN-001', mau: 'kemnavy', mauHex: 'linear-gradient(90deg,#EFE6D2 50%,#1C2A4A 50%)', tenMau: 'Kem phối navy', slug: 'dong-phuc-mam-non-ao-polo-kem-phoi-navy-vt-mn-001',
+    ten: 'Đồng phục mầm non áo polo kem phối navy', anh: 'dong-phuc-mam-non-ao-polo-kem-phoi-navy-vt-mn-001.webp', w: 1199, h: 1312,
+    kieu: 'Áo polo cộc tay màu kem, cổ và bo tay navy viền trắng, nẹp 2 cúc navy; bé trai quần short navy cạp chun, bé gái chân váy xếp ly navy viền 2 sọc trắng.',
+    phuHop: 'Trường mầm non song ngữ, quốc tế, mặc hằng ngày và dịp lễ',
+    lead: 'Áo polo màu kem nhẹ nhàng phối cổ và bo tay navy, logo trường thêu ở ngực. Bé trai mặc quần short navy, bé gái chân váy xếp ly navy viền trắng – trang nhã, chỉn chu cho các bé.',
+    moTa: 'Mẫu đồng phục mầm non VT-MN-001 kết hợp áo polo màu kem với cổ, bo tay navy viền trắng – phối màu kinh điển, sáng sủa mà vẫn sang. Bé trai mặc quần short navy cạp chun dễ tự mặc, bé gái mặc chân váy xếp ly navy có viền sọc trắng đồng bộ với cổ áo. Bộ đồng phục phù hợp trường mầm non song ngữ, quốc tế mặc hằng ngày và trong các dịp lễ.',
+    meta: 'Đồng phục mầm non áo polo kem phối navy, quần short và chân váy xếp ly navy cho bé trai, bé gái. Thêu logo trường, thiết kế miễn phí. Gọi 0904 673 188.' },
+  { ma: 'VT-MN-002', mau: 'xanhnhat', mauHex: '#BFDDF2', tenMau: 'Xanh nhạt', slug: 'dong-phuc-mam-non-ao-thun-xanh-nhat-vt-mn-002',
+    ten: 'Đồng phục mầm non áo thun xanh nhạt quần short navy', anh: 'dong-phuc-mam-non-ao-thun-xanh-nhat-vt-mn-002.webp', w: 1122, h: 1402,
+    kieu: 'Áo thun cổ tròn cộc tay màu xanh nhạt, viền cổ navy, logo in ngực trái; quần short navy cạp chun cho cả bé trai và bé gái.',
+    phuHop: 'Mặc hằng ngày, giờ vận động, dã ngoại; trường mầm non, nhóm lớp tư thục',
+    lead: 'Áo thun cổ tròn xanh nhạt mát mắt, viền cổ navy, logo in nhỏ ở ngực, đi cùng quần short navy cạp chun. Đơn giản, thoải mái để bé chạy nhảy cả ngày.',
+    moTa: 'Mẫu đồng phục mầm non VT-MN-002 chọn kiểu áo thun cổ tròn màu xanh nhạt – kiểu dáng dễ mặc, dễ cởi, phù hợp các bé nhỏ tuổi. Viền cổ navy đồng bộ với quần short navy cạp chun tạo tổng thể gọn gàng. Bộ đồng phục phù hợp mặc hằng ngày, giờ vận động và các buổi dã ngoại của trường mầm non, nhóm lớp tư thục.',
+    meta: 'Đồng phục mầm non áo thun cổ tròn xanh nhạt viền navy, quần short navy cạp chun, mềm mát cho bé vận động. In logo trường, thiết kế miễn phí. Gọi 0904 673 188.' },
+  { ma: 'VT-MN-003', mau: 'navy', mauHex: '#1C2A4A', tenMau: 'Navy phối be', slug: 'dong-phuc-mam-non-ao-polo-navy-kaki-be-vt-mn-003',
+    ten: 'Đồng phục mầm non áo polo navy quần váy kaki be', anh: 'dong-phuc-mam-non-ao-polo-navy-kaki-be-vt-mn-003.webp', w: 1199, h: 1312,
+    kieu: 'Áo polo cộc tay navy, cổ và bo tay dệt sọc kem, nẹp 2 cúc; bé trai quần short kaki be, bé gái chân váy xếp ly kaki be.',
+    phuHop: 'Trường mầm non quốc tế, song ngữ, phong cách học đường cổ điển',
+    lead: 'Áo polo navy với cổ và bo tay dệt sọc kem, logo thêu ở ngực; bé trai quần short kaki be, bé gái chân váy xếp ly be. Phong cách học đường cổ điển, lịch sự.',
+    moTa: 'Mẫu đồng phục mầm non VT-MN-003 lấy cảm hứng từ phong cách học đường cổ điển: áo polo navy có cổ và bo tay dệt sọc kem, kết hợp quần short và chân váy xếp ly kaki màu be. Gam navy – be bền màu, ít lộ bẩn, giúp các bé trông chững chạc mà vẫn đáng yêu. Bộ đồng phục phù hợp trường mầm non quốc tế, song ngữ.',
+    meta: 'Đồng phục mầm non áo polo navy cổ sọc kem, quần short và chân váy xếp ly kaki be cho bé. Thêu logo trường, thiết kế miễn phí. Gọi 0904 673 188.' },
+  { ma: 'VT-MN-004', mau: 'kemxanh', mauHex: 'linear-gradient(90deg,#EFE6D2 50%,#1F5A3A 50%)', tenMau: 'Kem phối xanh lá', slug: 'dong-phuc-mam-non-ao-polo-kem-phoi-xanh-la-vt-mn-004',
+    ten: 'Đồng phục mầm non áo polo kem phối xanh lá', anh: 'dong-phuc-mam-non-ao-polo-kem-phoi-xanh-la-vt-mn-004.webp', w: 1199, h: 1312,
+    kieu: 'Áo polo cộc tay màu kem, cổ, nẹp và bo tay xanh lá đậm; bé trai quần short xanh lá, bé gái chân váy xếp ly xanh lá viền 2 sọc kem.',
+    phuHop: 'Trường mầm non theo phong cách xanh – thiên nhiên, mặc hằng ngày',
+    lead: 'Áo polo kem phối cổ, nẹp và bo tay xanh lá đậm; quần short và chân váy xếp ly cùng tông xanh lá, viền sọc kem. Tươi mát, gần gũi thiên nhiên.',
+    moTa: 'Mẫu đồng phục mầm non VT-MN-004 phối màu kem với xanh lá đậm – cặp màu tươi mát, gợi cảm giác thiên nhiên và an lành. Cổ, nẹp và bo tay xanh lá đồng bộ với quần short, chân váy xếp ly có viền sọc kem ở gấu. Bộ đồng phục phù hợp trường mầm non theo phong cách xanh, mặc hằng ngày.',
+    meta: 'Đồng phục mầm non áo polo kem phối xanh lá, quần short và chân váy xếp ly xanh lá viền kem cho bé. Thêu logo trường, thiết kế miễn phí. Gọi 0904 673 188.' }
+];
+const CT_TRE_EM = { danhCho: 'Bé trai &amp; bé gái', chatLieu: '<span class="todo">Cá sấu cotton</span> (tùy chọn: thun cotton, CVC; quần – váy kaki, tuyết mưa)',
+  slots: ['Bé trai – mặt trước', 'Bé gái – mặt trước', 'Mặt sau áo', 'Cận cổ áo và logo', 'Cận chất vải, quần – váy'], sizeTitle: 'Hướng dẫn chọn size đồng phục mầm non',
+  sizeTable: '<table><thead><tr><th>Size</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Độ tuổi</td><td>1–2</td><td>2–3</td><td>3–4</td><td>4–5</td><td>5–6</td><td>6–7</td></tr><tr><td>Chiều cao (cm)</td><td>80–90</td><td>90–100</td><td>100–108</td><td>108–115</td><td>115–122</td><td>122–130</td></tr><tr><td>Cân nặng (kg)</td><td>10–13</td><td>13–15</td><td>15–17</td><td>17–20</td><td>20–23</td><td>23–26</td></tr></tbody></table>' };
 
 /* ---------- Danh sách danh mục ---------- */
 const HS = ['dong-phuc-hoc-sinh.html', 'Đồng phục học sinh'];
 const DM = [
   { slug: 'dong-phuc-hoc-sinh', ten: 'Đồng phục học sinh', nhom: 'hs', cha: null, mau: [] },
-  { slug: 'dong-phuc-mam-non', ten: 'Đồng phục mầm non', nhom: 'hs', cha: HS, mau: [] },
+  { slug: 'dong-phuc-mam-non', ten: 'Đồng phục mầm non', nhom: 'hs', cha: HS, mau: MAM_NON, ct: CT_TRE_EM },
   { slug: 'dong-phuc-tieu-hoc', ten: 'Đồng phục tiểu học', nhom: 'hs', cha: HS, mau: [] },
   { slug: 'dong-phuc-thcs', ten: 'Đồng phục THCS', nhom: 'hs', cha: HS, mau: [] },
   { slug: 'dong-phuc-thpt', ten: 'Đồng phục THPT', nhom: 'hs', cha: HS, mau: [] },
@@ -38,7 +84,8 @@ const DM = [
 for (const d of DM) d.nd = JSON.parse(fs.readFileSync(path.join(ROOT, 'cong-cu/noi-dung-danh-muc', d.slug + '.json'), 'utf8'));
 const POLO = { slug: 'ao-polo-dong-phuc', ten: 'Áo polo đồng phục', nhom: 'dn', nd: { heroImg: 'assets/img/ao-polo-dong-phuc.jpg' } };
 const ALL = [...DM.slice(0, 9), POLO, ...DM.slice(9)];
-const href = slug => (XEM_TRUOC && DM.some(d => d.slug === slug) ? 'xem-truoc-' + slug : slug) + '.html';
+const laXemTruoc = slug => XEM_TRUOC && DM.some(d => d.slug === slug) && (!CHI.length || CHI.includes(slug));
+const href = slug => (laXemTruoc(slug) ? 'xem-truoc-' + slug : slug) + '.html';
 
 const SIDE = [
   ['Học sinh – sinh viên', [['dong-phuc-mam-non', 'Đồng phục mầm non'], ['dong-phuc-tieu-hoc', 'Đồng phục tiểu học'], ['dong-phuc-thcs', 'Đồng phục THCS'], ['dong-phuc-thpt', 'Đồng phục THPT'], ['dong-phuc-the-duc', 'Đồng phục thể dục'], ['dong-phuc-giao-vien', 'Đồng phục giáo viên'], ['dong-phuc-sinh-vien', 'Sinh viên – áo lớp']]],
@@ -136,24 +183,28 @@ ${strip('da-xem', 'Sản phẩm đã xem', '', true)}
 ${strip('lien-quan', 'Sản phẩm liên quan', related.map(o => `        <a class="seen-card" href="${href(o.slug)}"><span class="seen-img"><img src="${o.nd.heroImg}" alt="${esc(o.ten)}" width="1000" height="750" loading="lazy"></span><span class="seen-name">${esc(o.ten)}</span></a>`).join('\n'))}
 `;
   // Link nội bộ trong bài viết trỏ sang bản xem trước khi đang xem trước
-  const bodyFixed = XEM_TRUOC ? body.replace(/href="([a-z-]+)\.html"/g, (m, s) => DM.some(x => x.slug === s) ? `href="xem-truoc-${s}.html"` : m) : body;
+  const bodyFixed = XEM_TRUOC ? body.replace(/href="([a-z-]+)\.html"/g, (m, s) => laXemTruoc(s) ? `href="xem-truoc-${s}.html"` : m) : body;
+  return shell({ title: d.nd.title, desc: d.nd.desc, url, ogImage: d.nd.ogImage, schema, body: bodyFixed });
+}
+
+function shell(o) {
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(d.nd.title)}</title>
-  <meta name="description" content="${esc(d.nd.desc)}">
-  <link rel="canonical" href="${DOMAIN}${url}">
+  <title>${esc(o.title)}</title>
+  <meta name="description" content="${esc(o.desc)}">
+  <link rel="canonical" href="${DOMAIN}${o.url}">
   <meta name="robots" content="${XEM_TRUOC ? 'noindex, nofollow' : 'index, follow'}">
   <meta name="theme-color" content="#0C284C">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="Viettex Uniform">
-  <meta property="og:title" content="${esc(d.nd.title)}">
-  <meta property="og:description" content="${esc(d.nd.desc)}">
-  <meta property="og:url" content="${DOMAIN}${url}">
-  <meta property="og:image" content="${DOMAIN}${d.nd.ogImage}">
+  <meta property="og:title" content="${esc(o.title)}">
+  <meta property="og:description" content="${esc(o.desc)}">
+  <meta property="og:url" content="${DOMAIN}${o.url}">
+  <meta property="og:image" content="${DOMAIN}${o.ogImage}">
   <meta name="twitter:card" content="summary_large_image">
 
 ${headAssets}  <link rel="stylesheet" href="assets/css/san-pham.css">
@@ -161,12 +212,12 @@ ${headAssets}  <link rel="stylesheet" href="assets/css/san-pham.css">
   <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của bạn vào đây -->
 
   <script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }, null, 2)}
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': o.schema }, null, 2)}
   </script>
 </head>
 <body>
-${XEM_TRUOC ? '<div class="preview-bar"><strong>BẢN XEM TRƯỚC CHỜ DUYỆT</strong> · Giao diện mới cho trang danh mục – trang đang chạy chưa thay đổi.</div>\n' : ''}${header}<main id="main">
-${bodyFixed}</main>
+${XEM_TRUOC ? '<div class="preview-bar"><strong>BẢN XEM TRƯỚC CHỜ DUYỆT</strong> · Trang này chưa có trên website chính thức – trang đang chạy chưa thay đổi.</div>\n' : ''}${header}<main id="main">
+${o.body}</main>
 
 ${footer}<script src="assets/js/main.js" defer></script>
 <script src="assets/js/san-pham.js" defer></script>
@@ -175,9 +226,135 @@ ${footer}<script src="assets/js/main.js" defer></script>
 `.split('href="#bao-gia"').join('href="lien-he.html#bao-gia"');
 }
 
+/* ---------- Trang chi tiết sản phẩm (giao diện như trang chi tiết áo polo) ---------- */
+function buildChiTiet(d, p) {
+  const ct = d.ct;
+  const catHref = href(d.slug);
+  const pc = [['index.html', 'Trang chủ'], ['san-pham.html', 'Sản phẩm'], ...(d.cha ? [[href('dong-phuc-hoc-sinh'), d.cha[1]]] : []), [catHref, d.ten], [p.slug + '.html', p.ma]];
+  const full = `${p.ten} ${p.ma}`;
+  const CONTACT = `lien-he.html?mau=${p.ma}#bao-gia`;
+  const idx = d.mau.indexOf(p);
+  const others = d.mau.length > 1 ? Array.from({ length: Math.min(4, d.mau.length - 1) }, (_, k) => d.mau[(idx + k + 1) % d.mau.length]) : [];
+  const folder = `assets/img/san-pham/${p.ma.toLowerCase()}/`;
+  const body = `<section class="pd-wrap">
+  <div class="container">
+    ${crumbs(pc)}
+    <div class="pd">
+      <!-- KHUNG ẢNH 6 Ô: ảnh 2–6 đặt vào thư mục ${folder} tên 2.jpg … 6.jpg (xem README.txt trong thư mục) -->
+      <div class="pd-gallery" data-folder="${folder}" data-alt="${esc(full)}">
+        <div class="pd-thumbs" role="tablist" aria-label="Ảnh sản phẩm">
+          <button type="button" class="pd-thumb is-active" role="tab" aria-selected="true" data-n="1" data-label="Ảnh chính"><img src="assets/img/san-pham/${p.anh}" alt="" width="80" height="112"></button>
+${ct.slots.map((l, i) => `          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="${i + 2}" data-label="${l}"><span>${i + 2}<small>${l}</small></span></button>`).join('\n')}
+        </div>
+        <div class="pd-stage">
+          <button type="button" class="pd-main" data-open="phong-anh" aria-label="Phóng to ảnh ${p.ma}">
+            <img src="assets/img/san-pham/${p.anh}" alt="${esc(full)}" width="${p.w}" height="${p.h}" fetchpriority="high">
+            <span class="pd-zoom" aria-hidden="true">${ICON.zoom}</span>
+          </button>
+          <div class="pd-empty" hidden>
+            ${ICON.img}
+            <strong></strong>
+            <span>Ảnh đang được cập nhật</span>
+            <code></code>
+          </div>
+          <button type="button" class="pd-nav pd-prev" aria-label="Ảnh trước">‹</button>
+          <button type="button" class="pd-nav pd-next" aria-label="Ảnh sau">›</button>
+          <span class="pd-counter" aria-live="polite">1 / ${ct.slots.length + 1}</span>
+        </div>
+      </div>
+
+      <div class="pd-info">
+        <h1>${esc(full)}</h1>
+        <div class="pd-meta"><span>Mã số: <b>${p.ma}</b></span><span>Danh mục: <b><a href="${catHref}">${esc(d.ten)}</a></b></span><span>Dành cho: <b>${ct.danhCho}</b></span></div>
+        <p class="pd-lead">${esc(p.lead)}</p>
+        <ul class="pd-commit">
+          <li>${ICON.pen}Thiết kế mẫu miễn phí</li>
+          <li>${ICON.img}May mẫu duyệt trước</li>
+          <li>${ICON.medal}Thêu, in logo theo yêu cầu</li>
+          <li>${ICON.doc}Hợp đồng, hóa đơn VAT</li>
+        </ul>
+        <dl class="pd-specs">
+          <div><dt>Chất liệu</dt><dd>${ct.chatLieu}</dd></div>
+          <div><dt>Kiểu dáng</dt><dd>${esc(p.kieu)}</dd></div>
+          <div><dt>Màu sắc</dt><dd><span class="sw" aria-hidden="true"><i style="background:${p.mauHex}"></i></span>${esc(p.tenMau)} (nhận đổi màu theo nhận diện của trường)</dd></div>
+          <div><dt>Phù hợp</dt><dd>${esc(p.phuHop)}</dd></div>
+          <div><dt>Thông tin người mẫu</dt><dd class="todo">Bé trai size …, bé gái size …</dd></div>
+        </dl>
+        <div class="pd-colors">
+          <p>Các mẫu ${esc(d.ten.toLowerCase())} khác: <span>${d.mau.length} mẫu</span></p>
+          <ul>${d.mau.map(o => `<li><a href="${o.slug}.html"${o === p ? ' aria-current="page"' : ''} title="${esc(o.tenMau)} – ${o.ma}"><img src="assets/img/san-pham/${o.anh}" alt="${esc(o.tenMau)} ${o.ma}" width="62" height="78" loading="lazy"></a></li>`).join('')}</ul>
+        </div>
+        <button type="button" class="size-btn" data-open="bang-size">${ICON.ruler}${ct.sizeTitle}</button>
+        <div class="pd-actions">
+          <a href="tel:0904673188" class="btn btn--outline">${ICON.phone}${HOT}</a>
+          <a href="${CONTACT}" class="btn btn--primary">Liên hệ tư vấn</a>
+        </div>
+        <div class="pd-share">Chia sẻ:
+          <a data-share-fb href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Chia sẻ lên Facebook">f</a>
+          <a href="https://zalo.me/0904673188" target="_blank" rel="noopener" aria-label="Gửi qua Zalo">Zalo</a>
+          <button type="button" data-copy-link aria-label="Sao chép link">${ICON.link}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pd-detail-sec">
+  <div class="container">
+    <h2 class="pd-detail-title">Chi tiết sản phẩm</h2>
+    <div class="pd-detail-body">
+      <h3>${esc(full)}</h3>
+      <ul>
+        <li><strong>Màu sắc:</strong> ${esc(p.tenMau)} (tùy chọn theo màu trường).</li>
+        <li><strong>Kiểu dáng:</strong> ${esc(p.kieu.replace(/\.$/, '').replace(/^./, c => c.toLowerCase()))}.</li>
+        <li><strong>Chất liệu:</strong> ${ct.chatLieu}.</li>
+      </ul>
+      <p>${esc(p.moTa.split('. ').slice(0, 2).join('. ').replace(/.?$/, '.'))}</p>
+      <p><strong>In/thêu logo theo yêu cầu.</strong></p>
+      <p>Vui lòng liên hệ hotline <a href="tel:0904673188"><strong>${HOT}</strong></a> để được tư vấn.</p>
+      <a href="${CONTACT}" class="btn btn--primary">Liên hệ tư vấn</a>
+    </div>
+  </div>
+</section>
+${others.length ? `
+<section class="pd-similar">
+  <div class="container">
+    <h2 class="pd-detail-title">Sản phẩm tương tự <a href="${catHref}">Xem tất cả →</a></h2>
+    <div class="p-grid p-grid--tall">
+${others.map(card).join('\n')}
+    </div>
+  </div>
+</section>
+` : ''}
+<dialog class="size-modal" id="bang-size" aria-labelledby="bang-size-title">
+  <div class="inner">
+    <button type="button" class="modal-x" data-close aria-label="Đóng">&times;</button>
+    <h2 id="bang-size-title">${ct.sizeTitle}</h2>
+    <p class="todo">Bảng size tham khảo – cần thay bằng số liệu thực tế của xưởng Viettex.</p>
+    ${ct.sizeTable}
+    <p style="font-size:.9rem;color:var(--muted)">Nếu chiều cao và cân nặng rơi vào hai size, hãy chọn size lớn hơn. Đơn tập thể: Viettex nhận lấy danh sách size cho từng bé. Hotline <a href="tel:0904673188"><strong>${HOT}</strong></a>.</p>
+  </div>
+</dialog>
+<dialog class="img-modal" id="phong-anh" aria-label="Ảnh phóng to">
+  <img src="assets/img/san-pham/${p.anh}" alt="${esc(full)} – ảnh phóng to" data-close>
+</dialog>
+`;
+  const schema = [
+    { '@type': 'BreadcrumbList', itemListElement: pc.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[1], item: DOMAIN + (c[0] === 'index.html' ? '' : c[0].replace(/^xem-truoc-/, '')) })) },
+    { '@type': 'Product', name: full, sku: p.ma, image: DOMAIN + 'assets/img/san-pham/' + p.anh, description: p.moTa, color: p.tenMau, category: d.ten, brand: { '@type': 'Brand', name: 'Viettex Uniform' } }
+  ];
+  return shell({ title: `${full} | Viettex Uniform`, desc: p.meta, url: p.slug + '.html', ogImage: 'assets/img/san-pham/' + p.anh, schema, body }).split('href="#bao-gia"').join(`href="${CONTACT}"`);
+}
+
 for (const d of DM) {
+  if (CHI.length && !CHI.includes(d.slug)) continue;
   const f = (XEM_TRUOC ? 'xem-truoc-' : '') + d.slug + '.html';
   const html = build(d);
   fs.writeFileSync(path.join(ROOT, f), html);
   console.log('wrote', f, html.length);
+  for (const p of d.mau) {
+    const h = buildChiTiet(d, p);
+    fs.writeFileSync(path.join(ROOT, p.slug + '.html'), h);
+    console.log('wrote', p.slug + '.html', h.length);
+  }
 }

@@ -23,7 +23,7 @@
   }
   function card(item, idx) {
     return '<article class="design-card reveal in">' +
-      '<button type="button" class="design-open" data-idx="' + idx + '" aria-label="Xem chi tiết ' + esc(item.ten) + '">' +
+      (item.link ? '<a class="design-open" href="' + esc(item.link) + '" aria-label="Xem chi tiết ' + esc(item.ten) + '">' : '<button type="button" class="design-open" data-idx="' + idx + '" aria-label="Xem chi tiết ' + esc(item.ten) + '">') +
         '<div class="media design-media" data-label="Ảnh: ' + esc(item.anh) + '">' +
           '<img src="' + esc(item.anh) + '" alt="' + esc(item.ten) + '" loading="lazy" width="800" height="1000">' +
           (isNew(item.ngay) ? '<span class="badge-new">Mới</span>' : '') +
@@ -34,7 +34,7 @@
           '<h3>' + esc(item.ten) + '</h3>' +
           '<span class="design-code">Mã: ' + esc(item.ma) + '</span>' +
         '</div>' +
-      '</button></article>';
+      (item.link ? '</a>' : '</button>') + '</article>';
   }
   function markMissing(root) {
     root.querySelectorAll('.media img').forEach(function (img) {
@@ -75,7 +75,7 @@
     modal.showModal();
   }
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.design-open');
+    var btn = e.target.closest('button.design-open');
     if (btn) openModal(data[+btn.getAttribute('data-idx')]);
   });
 

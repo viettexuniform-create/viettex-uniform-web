@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = process.argv[2];
+const CT = require('./chi-tiet-chung.js');
 const src = fs.readFileSync(path.join(ROOT, 'ao-polo-dong-phuc.html'), 'utf8').replace(/\r\n/g, '\n');
 const cut = (a, b) => { const i = src.indexOf(a); const j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('missing ' + a); return src.slice(i, j); };
 
@@ -262,7 +263,6 @@ ${products.filter((p, i) => products.findIndex(o => o.mau === p.mau) === i).map(
       </div>
       <div class="p-grid p-grid--tall">
 ${products.map(p => card(p)).join('\n')}
-${[1, 2, 3, 4].map(() => slot).join('\n')}
       </div>
       <div class="cat-help">
         <p>Chưa thấy mẫu ưng ý? Viettex thiết kế áo polo theo màu thương hiệu của bạn – miễn phí.</p>
@@ -348,28 +348,7 @@ for (const p of products) {
   <div class="container">
     ${crumbs(pc)}
     <div class="pd">
-      <!-- KHUNG ẢNH 6 Ô: ảnh 2–6 đặt vào thư mục assets/img/san-pham/${p.ma.toLowerCase()}/ tên 2.jpg … 6.jpg (xem README.txt trong thư mục) -->
-      <div class="pd-gallery" data-folder="assets/img/san-pham/${p.ma.toLowerCase()}/" data-alt="${esc(p.ten)} ${p.ma}">
-        <div class="pd-thumbs" role="tablist" aria-label="Ảnh sản phẩm">
-          <button type="button" class="pd-thumb is-active" role="tab" aria-selected="true" data-n="1" data-label="Ảnh chính"><img src="assets/img/san-pham/${p.anh}" alt="" width="80" height="112"></button>
-${GALLERY_SLOTS.map(s => `          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="${s.n}" data-label="${s.label}"><span>${s.n}<small>${s.label}</small></span></button>`).join('\n')}
-        </div>
-        <div class="pd-stage">
-          <button type="button" class="pd-main" data-open="phong-anh" aria-label="Phóng to ảnh ${p.ma}">
-            <img src="assets/img/san-pham/${p.anh}" alt="${esc(p.ten)} ở cổ và tay áo, mẫu ${p.ma} – nam và nữ" width="${p.w}" height="${p.h}" fetchpriority="high">
-            <span class="pd-zoom" aria-hidden="true">${ICON.zoom}</span>
-          </button>
-          <div class="pd-empty" hidden>
-            ${ICON.img}
-            <strong></strong>
-            <span>Ảnh đang được cập nhật</span>
-            <code></code>
-          </div>
-          <button type="button" class="pd-nav pd-prev" aria-label="Ảnh trước">‹</button>
-          <button type="button" class="pd-nav pd-next" aria-label="Ảnh sau">›</button>
-          <span class="pd-counter" aria-live="polite">1 / ${GALLERY_SLOTS.length + 1}</span>
-        </div>
-      </div>
+${CT.gallery(ROOT, p, full, ICON)}
 
       <div class="pd-info">
         <h1>${esc(full)}</h1>
@@ -382,11 +361,11 @@ ${GALLERY_SLOTS.map(s => `          <button type="button" class="pd-thumb is-emp
           <li>${ICON.doc}Hợp đồng, hóa đơn VAT</li>
         </ul>
         <dl class="pd-specs">
-          <div><dt>Chất liệu</dt><dd><span class="todo">Cá sấu CVC</span> (tùy chọn: cá sấu TC, cá sấu poly, cotton)</dd></div>
+          <div><dt>Chất liệu</dt><dd>Cá sấu CVC (tùy chọn: cá sấu TC, cá sấu poly, cotton)</dd></div>
           <div><dt>Kiểu dáng</dt><dd>${p.kieu || `Polo cổ bẻ, nẹp 3 cúc, ${p.cuc}; cổ và bo tay dệt sọc.`} Nam form suông vừa, nữ form ôm nhẹ.</dd></div>
           <div><dt>Màu sắc</dt><dd><span class="sw" aria-hidden="true">${p.dots.map(k => `<i style="background:${C[k]}"></i>`).join('')}</span>${p.tenMau} phối ${p.vien} (nhận đổi màu theo thương hiệu)</dd></div>
           <div><dt>Phù hợp</dt><dd>${p.phuHop}</dd></div>
-          <div><dt>Thông tin người mẫu</dt><dd class="todo">Nam size …, nữ size …</dd></div>
+          <div><dt>Size</dt><dd>Nam S–3XL, nữ S–2XL; may theo số đo khi cần</dd></div>
         </dl>
         <div class="pd-colors">
           <p>Các mẫu polo khác: <span>${products.length} mẫu</span></p>
@@ -407,24 +386,7 @@ ${GALLERY_SLOTS.map(s => `          <button type="button" class="pd-thumb is-emp
   </div>
 </section>
 
-<section class="pd-detail-sec">
-  <div class="container">
-    <h2 class="pd-detail-title">Chi tiết sản phẩm</h2>
-    <div class="pd-detail-body">
-      <h3>${esc(full)}</h3>
-      <ul>
-        <li><strong>Màu sắc:</strong> ${p.tenMau} phối ${p.vien} (tùy chọn).</li>
-        <li><strong>Kiểu dáng:</strong> ${p.kieu ? p.kieu.replace(/\.$/, '').replace(/^./, c => c.toLowerCase()) : 'polo cổ bẻ, nẹp 3 cúc'}; nam form suông, nữ form ôm nhẹ.</li>
-        <li><strong>Chất liệu:</strong> <span class="todo">cá sấu CVC</span>, TC, poly, cotton (tùy chọn).</li>
-      </ul>
-      <p>${esc(p.moTa.split('. ').slice(0, 2).join('. ').replace(/.?$/, '.'))}</p>
-      <p><strong>In/thêu logo theo yêu cầu.</strong></p>
-      <p>Vui lòng liên hệ hotline <a href="tel:0904673188"><strong>${HOT}</strong></a> để được tư vấn.</p>
-      <a href="${CONTACT}" class="btn btn--primary">Liên hệ tư vấn</a>
-    </div>
-  </div>
-</section>
-
+${CT.chiTiet({ full, ma: p.ma, danhMuc: 'Áo polo đồng phục', danhMucHref: CAT_PREVIEW, doiTuong: 'Nam &amp; nữ', chatLieu: 'Cá sấu CVC (tùy chọn: cá sấu TC, cá sấu poly, cotton)', kieu: (p.kieu || `Polo cổ bẻ, nẹp 3 cúc, ${p.cuc}; cổ và bo tay dệt sọc.`) + ' Nam form suông vừa, nữ form ôm nhẹ.', mau: `${p.tenMau} phối ${p.vien} (nhận đổi màu theo thương hiệu)`, phuHop: p.phuHop, size: 'Nam S–3XL, nữ S–2XL; may theo số đo khi cần', sizeHtml: SIZE_TABLES, moTa: p.moTa, CONTACT, laTreEm: false })}
 <section class="pd-similar">
   <div class="container">
     <h2 class="pd-detail-title">Sản phẩm tương tự <a href="${CAT_PREVIEW}">Xem tất cả →</a></h2>
@@ -438,7 +400,7 @@ ${others.map(o => card(o, false)).join('\n')}
   <div class="inner">
     <button type="button" class="modal-x" data-close aria-label="Đóng">&times;</button>
     <h2 id="bang-size-title">Hướng dẫn chọn size áo polo</h2>
-    <p class="todo">Bảng size tham khảo – cần thay bằng số liệu thực tế của xưởng Viettex.</p>
+    <p class="pd-note">Bảng size tham khảo cho đơn tập thể – Viettex nhận may theo số đo riêng khi cần.</p>
     ${SIZE_TABLES}
     <p style="font-size:.9rem;color:var(--muted)">Nếu chiều cao và cân nặng rơi vào hai size, hãy chọn size lớn hơn. Đơn tập thể: Viettex nhận lấy danh sách size cho từng người. Hotline <a href="tel:0904673188"><strong>${HOT}</strong></a>.</p>
   </div>
@@ -449,6 +411,7 @@ ${others.map(o => card(o, false)).join('\n')}
 `;
   const schema = [
     crumbSchema(pc),
+    CT.faqSchema({ ma: p.ma, laTreEm: false }),
     { '@type': 'Product', name: full, sku: p.ma, image: DOMAIN + 'assets/img/san-pham/' + p.anh, description: p.moTa, color: p.tenMau, category: 'Áo polo đồng phục', brand: { '@type': 'Brand', name: 'Viettex Uniform' } }
   ];
   let html = page({ title: `${p.ten.replace(/^./, c => c.toUpperCase())} ${p.ma} | Viettex Uniform`, desc: p.meta, body, schema, quote: '', url: p.slug + '.html', ogImage: 'assets/img/san-pham/' + p.anh });

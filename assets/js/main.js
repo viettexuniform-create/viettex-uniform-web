@@ -50,6 +50,7 @@
         var valid = input.value.trim() !== '';
         if (valid && input.type === 'tel') valid = /^(0|\+84)[0-9\s.]{8,12}$/.test(input.value.trim());
         if (field) field.classList.toggle('invalid', !valid);
+        input.setAttribute('aria-invalid', valid ? 'false' : 'true');
         if (!valid) ok = false;
       });
       if (!ok) { var first = form.querySelector('.invalid input, .invalid select'); if (first) first.focus(); return; }
@@ -58,21 +59,50 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Đang gửi...'; }
 
       /* ============================================================
-         TODO: KẾT NỐI NƠI NHẬN DỮ LIỆU FORM
-         Thay FORM_ENDPOINT bằng địa chỉ thật (Google Apps Script,
-         Formspree, Getform, hoặc API website của bạn).
-         Khi để trống, form chỉ chuyển sang trang cảm ơn, KHÔNG lưu dữ liệu.
+         NƠI NHẬN DỮ LIỆU FORM
+         Dán địa chỉ Web App của Google Apps Script vào FORM_ENDPOINT
+         (hướng dẫn: cong-cu/google-apps-script-form.gs). Dữ liệu sẽ ghi
+         vào Google Sheet và gửi email báo cho Viettex.
+         Khi để trống: khách được mời gửi qua email / Zalo / gọi điện,
+         không chuyển sang trang cảm ơn để tránh mất yêu cầu.
          ============================================================ */
       var FORM_ENDPOINT = '';
-      var done = function () { window.location.href = 'cam-on.html'; };
+      var reset = function () { if (btn) { btn.disabled = false; btn.textContent = 'Nhận báo giá'; } };
+      var data = new FormData(form);
+      data.append('trang', location.pathname.split('/').pop() || 'index.html');
 
-      if (!FORM_ENDPOINT) { done(); return; }
-      fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form) })
-        .then(done)
-        .catch(function () {
-          alert('Gửi chưa thành công. Vui lòng gọi hotline để được hỗ trợ ngay.');
-          if (btn) { btn.disabled = false; btn.textContent = 'Nhận báo giá'; }
+      if (!FORM_ENDPOINT) {
+        var lines = [];
+        form.querySelectorAll('input, select, textarea').forEach(function (el) {
+          if (!el.name || !el.value.trim()) return;
+          var lab = form.querySelector('label[for="' + el.id + '"]');
+          lines.push((lab ? lab.textContent.replace('*', '').trim() : el.name) + ': ' + el.value.trim());
         });
+        var text = 'Yêu cầu báo giá đồng phục\n' + lines.join('\n');
+        var mail = 'mailto:maymacviettex@gmail.com?subject=' + encodeURIComponent('Yêu cầu báo giá đồng phục') + '&body=' + encodeURIComponent(text);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        var box = form.querySelector('.form-fallback') || document.createElement('div');
+        box.className = 'form-fallback';
+        box.setAttribute('role', 'status');
+        box.innerHTML = '<p><strong>Gần xong!</strong> Bấm một trong các nút dưới đây để gửi yêu cầu tới Viettex Uniform (nội dung đã được sao chép sẵn):</p>' +
+          '<a class="btn btn--primary btn--block" href="' + mail + '">Gửi qua email</a>' +
+          '<a class="btn btn--outline btn--block" href="https://zalo.me/0904673188" target="_blank" rel="noopener">Gửi qua Zalo 0904 673 188</a>' +
+          '<a class="btn btn--outline btn--block" href="tel:0904673188">Gọi ngay 0904 673 188</a>';
+        form.appendChild(box);
+        reset();
+        return;
+      }
+      var fail = function () {
+        alert('Gửi chưa thành công. Vui lòng gọi hotline 0904 673 188 hoặc nhắn Zalo để được hỗ trợ ngay.');
+        reset();
+      };
+      fetch(FORM_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' })
+        .then(function (res) {
+          // Google Apps Script trả về phản hồi "opaque" (không đọc được) khi gửi thành công ở chế độ no-cors
+          if (res.type === 'opaque' || res.ok) window.location.href = 'cam-on.html';
+          else fail();
+        })
+        .catch(fail);
     });
   });
 })();

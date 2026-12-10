@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = process.argv[2];
+const CT = require('./chi-tiet-chung.js');
 const XEM_TRUOC = process.argv[3] === 'xem-truoc';
 const CHI = process.argv.slice(XEM_TRUOC ? 4 : 3); // giới hạn danh mục cần ghi, ví dụ: . xem-truoc dong-phuc-mam-non
 const src = fs.readFileSync(path.join(ROOT, 'ao-polo-dong-phuc.html'), 'utf8').replace(/\r\n/g, '\n');
@@ -62,27 +63,29 @@ const MAM_NON = [
     moTa: 'Mẫu đồng phục mầm non VT-MN-004 phối màu kem với xanh lá đậm – cặp màu tươi mát, gợi cảm giác thiên nhiên và an lành. Cổ, nẹp và bo tay xanh lá đồng bộ với quần short, chân váy xếp ly có viền sọc kem ở gấu. Bộ đồng phục phù hợp trường mầm non theo phong cách xanh, mặc hằng ngày.',
     meta: 'Đồng phục mầm non áo polo kem phối xanh lá, quần short và chân váy xếp ly xanh lá viền kem cho bé. Thêu logo trường, thiết kế miễn phí. Gọi 0904 673 188.' }
 ];
-const CT_TRE_EM = { danhCho: 'Bé trai &amp; bé gái', chatLieu: '<span class="todo">Cá sấu cotton</span> (tùy chọn: thun cotton, CVC; quần – váy kaki, tuyết mưa)',
+const CT_TRE_EM = { danhCho: 'Bé trai &amp; bé gái', chatLieu: 'Cá sấu cotton (tùy chọn: thun cotton, CVC; quần – váy kaki, tuyết mưa)', size: 'Size 1–6 (1–7 tuổi); may theo số đo khi cần',
   slots: ['Bé trai – mặt trước', 'Bé gái – mặt trước', 'Mặt sau áo', 'Cận cổ áo và logo', 'Cận chất vải, quần – váy'], sizeTitle: 'Hướng dẫn chọn size đồng phục mầm non',
   sizeTable: '<table><thead><tr><th>Size</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>Độ tuổi</td><td>1–2</td><td>2–3</td><td>3–4</td><td>4–5</td><td>5–6</td><td>6–7</td></tr><tr><td>Chiều cao (cm)</td><td>80–90</td><td>90–100</td><td>100–108</td><td>108–115</td><td>115–122</td><td>122–130</td></tr><tr><td>Cân nặng (kg)</td><td>10–13</td><td>13–15</td><td>15–17</td><td>17–20</td><td>20–23</td><td>23–26</td></tr></tbody></table>' };
 
 /* ---------- Danh sách danh mục ---------- */
 const HS = ['dong-phuc-hoc-sinh.html', 'Đồng phục học sinh'];
 const DM = [
-  { slug: 'dong-phuc-hoc-sinh', ten: 'Đồng phục học sinh', nhom: 'hs', cha: null, mau: [] },
+  { slug: 'dong-phuc-hoc-sinh', ten: 'Đồng phục học sinh', nhom: 'hs', cha: null, mau: [], gop: ['VT-MN-001', 'VT-MN-002', 'VT-MN-003', 'VT-MN-004', 'VT-PL-009', 'VT-PL-007', 'VT-PL-008'] },
   { slug: 'dong-phuc-mam-non', ten: 'Đồng phục mầm non', nhom: 'hs', cha: HS, mau: MAM_NON, ct: CT_TRE_EM },
-  { slug: 'dong-phuc-tieu-hoc', ten: 'Đồng phục tiểu học', nhom: 'hs', cha: HS, mau: [] },
-  { slug: 'dong-phuc-thcs', ten: 'Đồng phục THCS', nhom: 'hs', cha: HS, mau: [] },
-  { slug: 'dong-phuc-thpt', ten: 'Đồng phục THPT', nhom: 'hs', cha: HS, mau: [] },
-  { slug: 'dong-phuc-the-duc', ten: 'Đồng phục thể dục', nhom: 'hs', cha: HS, mau: [] },
-  { slug: 'dong-phuc-giao-vien', ten: 'Đồng phục giáo viên', nhom: 'hs', cha: HS, mau: [] },
-  { slug: 'dong-phuc-sinh-vien', ten: 'Đồng phục sinh viên – áo lớp', nhom: 'hs', cha: null, mau: [] },
-  { slug: 'dong-phuc-cong-so', ten: 'Đồng phục công sở', nhom: 'dn', cha: null, mau: [] },
-  { slug: 'dong-phuc-nha-hang-khach-san', ten: 'Đồng phục nhà hàng – khách sạn – spa', nhom: 'dn', cha: null, mau: [] },
-  { slug: 'bao-ho-lao-dong', ten: 'Quần áo bảo hộ lao động', nhom: 'dn', cha: null, mau: [] }
+  { slug: 'dong-phuc-tieu-hoc', ten: 'Đồng phục tiểu học', nhom: 'hs', cha: HS, mau: [], ref: ['VT-PL-009', 'VT-MN-003', 'VT-MN-001', 'VT-PL-007'] },
+  { slug: 'dong-phuc-thcs', ten: 'Đồng phục THCS', nhom: 'hs', cha: HS, mau: [], ref: ['VT-PL-009', 'VT-PL-007', 'VT-MN-003', 'VT-PL-005'] },
+  { slug: 'dong-phuc-thpt', ten: 'Đồng phục THPT', nhom: 'hs', cha: HS, mau: [], ref: ['VT-PL-009', 'VT-PL-005', 'VT-PL-007', 'VT-PL-006'] },
+  { slug: 'dong-phuc-the-duc', ten: 'Đồng phục thể dục', nhom: 'hs', cha: HS, mau: [], ref: ['VT-PL-007', 'VT-PL-008', 'VT-PL-002', 'VT-MN-002'] },
+  { slug: 'dong-phuc-giao-vien', ten: 'Đồng phục giáo viên', nhom: 'hs', cha: HS, mau: [], ref: ['VT-PL-005', 'VT-PL-006', 'VT-PL-003', 'VT-PL-009'] },
+  { slug: 'dong-phuc-sinh-vien', ten: 'Đồng phục sinh viên – áo lớp', nhom: 'hs', cha: null, mau: [], ref: ['VT-PL-009', 'VT-PL-007', 'VT-PL-008', 'VT-PL-002'] },
+  { slug: 'dong-phuc-cong-so', ten: 'Đồng phục công sở', nhom: 'dn', cha: null, mau: [], ref: ['VT-PL-005', 'VT-PL-006', 'VT-PL-003', 'VT-PL-009'] },
+  { slug: 'dong-phuc-nha-hang-khach-san', ten: 'Đồng phục nhà hàng – khách sạn – spa', nhom: 'dn', cha: null, mau: [], ref: ['VT-PL-004', 'VT-PL-003', 'VT-PL-009', 'VT-PL-002'] },
+  { slug: 'bao-ho-lao-dong', ten: 'Quần áo bảo hộ lao động', nhom: 'dn', cha: null, mau: [], ref: ['VT-PL-005', 'VT-PL-004', 'VT-PL-006', 'VT-PL-002'] }
 ];
 for (const d of DM) d.nd = JSON.parse(fs.readFileSync(path.join(ROOT, 'cong-cu/noi-dung-danh-muc', d.slug + '.json'), 'utf8'));
 const POLO = { slug: 'ao-polo-dong-phuc', ten: 'Áo polo đồng phục', nhom: 'dn', nd: { heroImg: 'assets/img/ao-polo-dong-phuc.jpg' } };
+const POLO_HTML = fs.readFileSync(path.join(ROOT, 'ao-polo-dong-phuc.html'), 'utf8');
+const cardByCode = ma => { const m = MAM_NON.find(p => p.ma === ma); if (m) return card(m); const re = new RegExp('        <article class="p-card"[\\s\\S]*?<span class="p-code">' + ma + '</span>[\\s\\S]*?</article>'); const r = re.exec(POLO_HTML); if (!r) throw new Error('khong thay mau ' + ma); return r[0].replace(/<span class="p-badge">Mới<\/span>/, ''); };
 const ALL = [...DM.slice(0, 9), POLO, ...DM.slice(9)];
 const laXemTruoc = slug => XEM_TRUOC && DM.some(d => d.slug === slug) && (!CHI.length || CHI.includes(slug));
 const href = slug => (laXemTruoc(slug) ? 'xem-truoc-' + slug : slug) + '.html';
@@ -130,7 +133,7 @@ function build(d) {
       ...(n ? { mainEntity: { '@type': 'ItemList', itemListElement: d.mau.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + p.slug + '.html', name: p.ten + ' ' + p.ma })) } } : {}) },
     ...faqSchema
   ];
-  const body = `<section class="cat-top">
+  let body = `<section class="cat-top">
   <div class="container">
     ${crumbs(cr)}
     <div class="cat-title cat-title--center">
@@ -152,15 +155,28 @@ ${g[1].map(i => `        <li><a href="${href(i[0])}"${i[0] === d.slug ? ' aria-c
 
     <div>
       <div class="cat-toolbar">
-        <span class="cat-count" aria-live="polite">${n ? n + ' mẫu' : 'Mẫu đang được cập nhật'}</span>
+        <span class="cat-count" aria-live="polite">${n ? n + ' mẫu' : d.gop ? d.gop.length + ' mẫu' : 'Thiết kế theo yêu cầu'}</span>
 ${mauKeys.length > 1 ? `        <div class="color-filter" role="group" aria-label="Lọc theo màu">
           <button type="button" class="cf" aria-pressed="true" data-mau="all">Tất cả</button>
 ${mauKeys.map(k => { const p = d.mau.find(o => o.mau === k); return `          <button type="button" class="cf" aria-pressed="false" data-mau="${k}"><i style="background:${p.mauHex}"></i>${p.tenMau}</button>`; }).join('\n')}
         </div>
 ` : ''}      </div>
       <div class="p-grid p-grid--tall">
-${d.mau.map(card).join('\n')}${n ? '\n' : ''}${Array.from({ length: n ? 4 : 8 }, () => slot).join('\n')}
+${n ? d.mau.map(card).join('\n') : d.gop ? d.gop.map(cardByCode).join('\n') : ''}
+      </div>${!n && d.ref ? `
+      <div class="cat-empty">
+        <img src="${d.nd.heroImg}" alt="${esc(d.ten)} – Viettex Uniform" width="1000" height="750" loading="lazy">
+        <div>
+          <h2>Thiết kế ${esc(ten)} theo yêu cầu</h2>
+          <p>Mỗi trường, mỗi đơn vị có màu sắc và logo riêng, vì vậy Viettex Uniform thiết kế ${esc(ten)} theo nhận diện của bạn: gửi logo, màu chủ đạo và số lượng – nhận bản thiết kế và báo giá miễn phí.</p>
+          <ul class="checklist"><li>Lên mẫu theo logo, màu nhận diện – miễn phí</li><li>Gửi mẫu vải thật, may mẫu duyệt trước</li><li>Đủ size, đóng gói theo lớp hoặc phòng ban</li></ul>
+          <a href="lien-he.html#bao-gia" class="btn btn--primary">Nhận thiết kế miễn phí</a>
+        </div>
       </div>
+      <h2 class="cat-sub">Mẫu đồng phục Viettex đã thiết kế – tham khảo kiểu dáng, phối màu</h2>
+      <div class="p-grid p-grid--tall">
+${d.ref.map(cardByCode).join('\n')}
+      </div>` : ''}
       <div class="cat-help">
         <p>Chưa thấy mẫu ưng ý? Viettex thiết kế ${esc(ten)} theo yêu cầu của bạn – miễn phí.</p>
         <a href="lien-he.html#bao-gia" class="btn btn--primary">Liên hệ tư vấn</a>
@@ -183,6 +199,7 @@ ${strip('da-xem', 'Sản phẩm đã xem', '', true)}
 ${strip('lien-quan', 'Sản phẩm liên quan', related.map(o => `        <a class="seen-card" href="${href(o.slug)}"><span class="seen-img"><img src="${o.nd.heroImg}" alt="${esc(o.ten)}" width="1000" height="750" loading="lazy"></span><span class="seen-name">${esc(o.ten)}</span></a>`).join('\n'))}
 `;
   // Link nội bộ trong bài viết trỏ sang bản xem trước khi đang xem trước
+  body = body.replace(/\n      <div class="p-grid p-grid--tall">\s*<\/div>/, '');
   const bodyFixed = XEM_TRUOC ? body.replace(/href="([a-z-]+)\.html"/g, (m, s) => laXemTruoc(s) ? `href="xem-truoc-${s}.html"` : m) : body;
   return shell({ title: d.nd.title, desc: d.nd.desc, url, ogImage: d.nd.ogImage, schema, body: bodyFixed });
 }
@@ -240,28 +257,7 @@ function buildChiTiet(d, p) {
   <div class="container">
     ${crumbs(pc)}
     <div class="pd">
-      <!-- KHUNG ẢNH 6 Ô: ảnh 2–6 đặt vào thư mục ${folder} tên 2.jpg … 6.jpg (xem README.txt trong thư mục) -->
-      <div class="pd-gallery" data-folder="${folder}" data-alt="${esc(full)}">
-        <div class="pd-thumbs" role="tablist" aria-label="Ảnh sản phẩm">
-          <button type="button" class="pd-thumb is-active" role="tab" aria-selected="true" data-n="1" data-label="Ảnh chính"><img src="assets/img/san-pham/${p.anh}" alt="" width="80" height="112"></button>
-${ct.slots.map((l, i) => `          <button type="button" class="pd-thumb is-empty" role="tab" aria-selected="false" data-n="${i + 2}" data-label="${l}"><span>${i + 2}<small>${l}</small></span></button>`).join('\n')}
-        </div>
-        <div class="pd-stage">
-          <button type="button" class="pd-main" data-open="phong-anh" aria-label="Phóng to ảnh ${p.ma}">
-            <img src="assets/img/san-pham/${p.anh}" alt="${esc(full)}" width="${p.w}" height="${p.h}" fetchpriority="high">
-            <span class="pd-zoom" aria-hidden="true">${ICON.zoom}</span>
-          </button>
-          <div class="pd-empty" hidden>
-            ${ICON.img}
-            <strong></strong>
-            <span>Ảnh đang được cập nhật</span>
-            <code></code>
-          </div>
-          <button type="button" class="pd-nav pd-prev" aria-label="Ảnh trước">‹</button>
-          <button type="button" class="pd-nav pd-next" aria-label="Ảnh sau">›</button>
-          <span class="pd-counter" aria-live="polite">1 / ${ct.slots.length + 1}</span>
-        </div>
-      </div>
+${CT.gallery(ROOT, p, full, ICON)}
 
       <div class="pd-info">
         <h1>${esc(full)}</h1>
@@ -278,7 +274,7 @@ ${ct.slots.map((l, i) => `          <button type="button" class="pd-thumb is-emp
           <div><dt>Kiểu dáng</dt><dd>${esc(p.kieu)}</dd></div>
           <div><dt>Màu sắc</dt><dd><span class="sw" aria-hidden="true"><i style="background:${p.mauHex}"></i></span>${esc(p.tenMau)} (nhận đổi màu theo nhận diện của trường)</dd></div>
           <div><dt>Phù hợp</dt><dd>${esc(p.phuHop)}</dd></div>
-          <div><dt>Thông tin người mẫu</dt><dd class="todo">Bé trai size …, bé gái size …</dd></div>
+          <div><dt>Size</dt><dd>${ct.size}</dd></div>
         </dl>
         <div class="pd-colors">
           <p>Các mẫu ${esc(d.ten.toLowerCase())} khác: <span>${d.mau.length} mẫu</span></p>
@@ -299,24 +295,7 @@ ${ct.slots.map((l, i) => `          <button type="button" class="pd-thumb is-emp
   </div>
 </section>
 
-<section class="pd-detail-sec">
-  <div class="container">
-    <h2 class="pd-detail-title">Chi tiết sản phẩm</h2>
-    <div class="pd-detail-body">
-      <h3>${esc(full)}</h3>
-      <ul>
-        <li><strong>Màu sắc:</strong> ${esc(p.tenMau)} (tùy chọn theo màu trường).</li>
-        <li><strong>Kiểu dáng:</strong> ${esc(p.kieu.replace(/\.$/, '').replace(/^./, c => c.toLowerCase()))}.</li>
-        <li><strong>Chất liệu:</strong> ${ct.chatLieu}.</li>
-      </ul>
-      <p>${esc(p.moTa.split('. ').slice(0, 2).join('. ').replace(/.?$/, '.'))}</p>
-      <p><strong>In/thêu logo theo yêu cầu.</strong></p>
-      <p>Vui lòng liên hệ hotline <a href="tel:0904673188"><strong>${HOT}</strong></a> để được tư vấn.</p>
-      <a href="${CONTACT}" class="btn btn--primary">Liên hệ tư vấn</a>
-    </div>
-  </div>
-</section>
-${others.length ? `
+${CT.chiTiet({ full, ma: p.ma, danhMuc: d.ten, danhMucHref: catHref, doiTuong: ct.danhCho, chatLieu: ct.chatLieu, kieu: p.kieu, mau: `${esc(p.tenMau)} (nhận đổi màu theo nhận diện của trường)`, phuHop: p.phuHop, size: ct.size, sizeHtml: ct.sizeTable, moTa: p.moTa, CONTACT, laTreEm: true })}${others.length ? `
 <section class="pd-similar">
   <div class="container">
     <h2 class="pd-detail-title">Sản phẩm tương tự <a href="${catHref}">Xem tất cả →</a></h2>
@@ -330,7 +309,7 @@ ${others.map(card).join('\n')}
   <div class="inner">
     <button type="button" class="modal-x" data-close aria-label="Đóng">&times;</button>
     <h2 id="bang-size-title">${ct.sizeTitle}</h2>
-    <p class="todo">Bảng size tham khảo – cần thay bằng số liệu thực tế của xưởng Viettex.</p>
+    <p class="pd-note">Bảng size tham khảo cho đơn tập thể – Viettex nhận may theo số đo riêng khi cần.</p>
     ${ct.sizeTable}
     <p style="font-size:.9rem;color:var(--muted)">Nếu chiều cao và cân nặng rơi vào hai size, hãy chọn size lớn hơn. Đơn tập thể: Viettex nhận lấy danh sách size cho từng bé. Hotline <a href="tel:0904673188"><strong>${HOT}</strong></a>.</p>
   </div>
@@ -341,6 +320,7 @@ ${others.map(card).join('\n')}
 `;
   const schema = [
     { '@type': 'BreadcrumbList', itemListElement: pc.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[1], item: DOMAIN + (c[0] === 'index.html' ? '' : c[0].replace(/^xem-truoc-/, '')) })) },
+    CT.faqSchema({ ma: p.ma, laTreEm: true }),
     { '@type': 'Product', name: full, sku: p.ma, image: DOMAIN + 'assets/img/san-pham/' + p.anh, description: p.moTa, color: p.tenMau, category: d.ten, brand: { '@type': 'Brand', name: 'Viettex Uniform' } }
   ];
   return shell({ title: `${full} | Viettex Uniform`, desc: p.meta, url: p.slug + '.html', ogImage: 'assets/img/san-pham/' + p.anh, schema, body }).split('href="#bao-gia"').join(`href="${CONTACT}"`);

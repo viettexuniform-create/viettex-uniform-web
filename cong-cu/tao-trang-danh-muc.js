@@ -168,7 +168,7 @@ ${n ? d.mau.map(card).join('\n') : d.gop ? d.gop.map(cardByCode).join('\n') : ''
         <img src="${d.nd.heroImg}" alt="${esc(d.ten)} – Viettex Uniform" width="1000" height="750" loading="lazy">
         <div>
           <h2>Thiết kế ${esc(ten)} theo yêu cầu</h2>
-          <p>Mỗi trường, mỗi đơn vị có màu sắc và logo riêng, vì vậy Viettex Uniform thiết kế ${esc(ten)} theo nhận diện của bạn: gửi logo, màu chủ đạo và số lượng – nhận bản thiết kế và báo giá miễn phí.</p>
+          <p>Mỗi trường, mỗi đơn vị có màu sắc và logo riêng, vì vậy Viettex Uniform thiết kế ${esc(ten)} theo nhận diện của Quý đơn vị: gửi logo, màu chủ đạo và số lượng – nhận bản thiết kế và báo giá miễn phí.</p>
           <ul class="checklist"><li>Lên mẫu theo logo, màu nhận diện – miễn phí</li><li>Gửi mẫu vải thật, may mẫu duyệt trước</li><li>Đủ size, đóng gói theo lớp hoặc phòng ban</li></ul>
           <a href="lien-he.html#bao-gia" class="btn btn--primary">Nhận thiết kế miễn phí</a>
         </div>
@@ -178,7 +178,7 @@ ${n ? d.mau.map(card).join('\n') : d.gop ? d.gop.map(cardByCode).join('\n') : ''
 ${d.ref.map(cardByCode).join('\n')}
       </div>` : ''}
       <div class="cat-help">
-        <p>Chưa thấy mẫu ưng ý? Viettex thiết kế ${esc(ten)} theo yêu cầu của bạn – miễn phí.</p>
+        <p>Chưa thấy mẫu ưng ý? Viettex thiết kế ${esc(ten)} theo yêu cầu của Quý đơn vị – miễn phí.</p>
         <a href="lien-he.html#bao-gia" class="btn btn--primary">Liên hệ tư vấn</a>
         <a href="tel:0904673188" class="btn btn--outline">${ICON.phone}${HOT}</a>
       </div>
@@ -226,7 +226,7 @@ function shell(o) {
 
 ${headAssets}  <link rel="stylesheet" href="assets/css/san-pham.css">
 
-  <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của bạn vào đây -->
+  <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của Quý đơn vị vào đây -->
 
   <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': o.schema }, null, 2)}

@@ -139,7 +139,7 @@ function page({ title, desc, body, schema, quote, url, ogImage, extraScripts = '
 
 ${headAssets}  <link rel="stylesheet" href="assets/css/san-pham.css">
 
-  <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của bạn vào đây -->
+  <!-- TODO Google Ads / Analytics: dán mã gtag.js (Google tag) của Quý đơn vị vào đây -->
 
   <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }, null, 2)}
@@ -160,8 +160,8 @@ ${extraScripts}</body>
 function quoteFor(ma) {
   let q = quoteRaw;
   if (ma) {
-    q = q.replace('<h2>Áo polo đồng phục mang màu thương hiệu bạn</h2>', `<h2>Nhận báo giá mẫu ${ma}</h2>`)
-         .replace('<p>Gửi logo – nhận mẫu thiết kế và báo giá miễn phí.</p>', `<p>Gửi logo và số lượng – Viettex gửi bản thiết kế mẫu ${ma} theo màu thương hiệu của bạn cùng báo giá miễn phí.</p>`)
+    q = q.replace('<h2>Áo polo đồng phục mang màu thương hiệu Quý khách</h2>', `<h2>Nhận báo giá mẫu ${ma}</h2>`)
+         .replace('<p>Gửi logo – nhận mẫu thiết kế và báo giá miễn phí.</p>', `<p>Gửi logo và số lượng – Viettex gửi bản thiết kế mẫu ${ma} theo màu thương hiệu của Quý đơn vị cùng báo giá miễn phí.</p>`)
          .replace('placeholder="Màu sắc, chất liệu, thời gian cần hàng..."></textarea>', `placeholder="Màu sắc, chất liệu, thời gian cần hàng...">Tôi quan tâm mẫu ${ma}. </textarea>`);
   }
   return q;
@@ -265,7 +265,7 @@ ${products.filter((p, i) => products.findIndex(o => o.mau === p.mau) === i).map(
 ${products.map(p => card(p)).join('\n')}
       </div>
       <div class="cat-help">
-        <p>Chưa thấy mẫu ưng ý? Viettex thiết kế áo polo theo màu thương hiệu của bạn – miễn phí.</p>
+        <p>Chưa thấy mẫu ưng ý? Viettex thiết kế áo polo theo màu thương hiệu của Quý đơn vị – miễn phí.</p>
         <a href="#bao-gia" class="btn btn--primary">Liên hệ tư vấn</a>
         <a href="tel:0904673188" class="btn btn--outline">${ICON.phone}${HOT}</a>
       </div>
@@ -276,7 +276,7 @@ ${products.map(p => card(p)).join('\n')}
 <section class="section section--soft">
   <div class="container">
     <div class="seo-article seo-article--short prose collapsed" id="bai-viet">
-      <p class="seo-lead">Chọn đồng phục cho cả tập thể luôn là bài toán khó: áo thun cổ tròn thì thiếu chỉn chu, sơ mi lại gò bó và tốn công giặt là. <strong>Áo polo đồng phục</strong> nằm đúng ở giữa – đủ lịch sự để tiếp khách, đủ thoải mái để làm việc cả ngày. Là xưởng may trực tiếp, Viettex thiết kế áo polo theo màu nhận diện của từng doanh nghiệp, may mẫu để bạn mặc thử và duyệt trước khi sản xuất hàng loạt.</p>
+      <p class="seo-lead">Chọn đồng phục cho cả tập thể luôn là bài toán khó: áo thun cổ tròn thì thiếu chỉn chu, sơ mi lại gò bó và tốn công giặt là. <strong>Áo polo đồng phục</strong> nằm đúng ở giữa – đủ lịch sự để tiếp khách, đủ thoải mái để làm việc cả ngày. Là xưởng may trực tiếp, Viettex thiết kế áo polo theo màu nhận diện của từng doanh nghiệp, may mẫu để Quý khách mặc thử và duyệt trước khi sản xuất hàng loạt.</p>
 
       <h2>Giới thiệu sơ lược về áo polo</h2>
       <p>Áo polo (còn gọi là áo thun cổ bẻ, áo thun có cổ) là kiểu áo dệt kim có phần cổ bẻ giống sơ mi, nẹp trước cài 2–3 cúc và tay ngắn có bo. Nhờ chất vải dệt kim co giãn, áo ôm vừa người nhưng vẫn thoáng, không nhăn nhiều như sơ mi.</p>
@@ -287,13 +287,13 @@ ${products.map(p => card(p)).join('\n')}
       <ul>
         <li><strong>Chuyên nghiệp, dễ tạo thiện cảm:</strong> cổ bẻ và nẹp cúc giữ vẻ chỉn chu khi gặp khách hàng, đối tác.</li>
         <li><strong>Thoải mái suốt ca làm việc:</strong> vải dệt kim co giãn, thấm hút mồ hôi, phù hợp khí hậu nóng ẩm và công việc phải di chuyển nhiều.</li>
-        <li><strong>Quảng bá thương hiệu mỗi ngày:</strong> màu áo theo bộ nhận diện, viền cổ phối màu và logo thêu sắc nét giúp khách hàng nhớ tới bạn.</li>
+        <li><strong>Quảng bá thương hiệu mỗi ngày:</strong> màu áo theo bộ nhận diện, viền cổ phối màu và logo thêu sắc nét giúp khách hàng nhớ tới Quý đơn vị.</li>
         <li><strong>Một mẫu dùng cho nhiều bộ phận:</strong> văn phòng, bán hàng, kỹ thuật, sự kiện đều mặc được – dễ quản lý và đặt bổ sung.</li>
         <li><strong>Chi phí hợp lý, dễ bảo quản:</strong> giặt máy được, ít phải là ủi, bền màu khi chọn đúng chất liệu.</li>
       </ul>
 
       <h2>Mẫu áo polo đồng phục theo ngành nghề</h2>
-      <p>Mỗi môi trường làm việc cần một tinh thần riêng. Dưới đây là gợi ý từ chính các mẫu Viettex đã thiết kế – bạn có thể giữ kiểu dáng và đổi sang màu thương hiệu của mình.</p>
+      <p>Mỗi môi trường làm việc cần một tinh thần riêng. Dưới đây là gợi ý từ chính các mẫu Viettex đã thiết kế – Quý khách có thể giữ kiểu dáng và đổi sang màu thương hiệu của mình.</p>
 
       <h3>Văn phòng – công sở – ngân hàng</h3>
       <p>Ưu tiên gam màu trầm như xanh navy, trắng, ghi; viền cổ phối mảnh để giữ nét lịch sự. Logo thêu nhỏ ở ngực trái là lựa chọn an toàn và sang trọng.</p>
@@ -312,9 +312,9 @@ ${products.map(p => card(p)).join('\n')}
 
       <h2>Đặt may áo polo đồng phục tại Viettex</h2>
       <ol>
-        <li><strong>Tư vấn:</strong> bạn gửi logo, số lượng, thời gian cần hàng qua hotline ${HOT} hoặc Zalo.</li>
+        <li><strong>Tư vấn:</strong> Quý khách gửi logo, số lượng, thời gian cần hàng qua hotline ${HOT} hoặc Zalo.</li>
         <li><strong>Thiết kế miễn phí:</strong> Viettex lên mẫu áo theo màu thương hiệu, phối viền và vị trí logo.</li>
-        <li><strong>May mẫu duyệt trước:</strong> bạn mặc thử, chỉnh form và màu trước khi sản xuất.</li>
+        <li><strong>May mẫu duyệt trước:</strong> Quý khách mặc thử, chỉnh form và màu trước khi sản xuất.</li>
         <li><strong>Sản xuất và giao hàng:</strong> may hàng loạt, kiểm tra từng áo và giao tận nơi.</li>
       </ol>
     </div>

@@ -64,7 +64,7 @@
           '<p class="design-code">Mã mẫu: <strong>' + esc(item.ma) + '</strong></p>' +
           (item.mo_ta ? '<p>' + esc(item.mo_ta) + '</p>' : '') +
           (item.chat_lieu ? '<p><strong>Chất liệu gợi ý:</strong> ' + esc(item.chat_lieu) + '</p>' : '') +
-          (item.demo ? '<p class="form-note" style="text-align:left">Ảnh minh hoạ – thiết kế thực tế được may theo logo và màu của đơn vị bạn.</p>' : '') +
+          (item.demo ? '<p class="form-note" style="text-align:left">Ảnh minh hoạ – thiết kế thực tế được may theo logo và màu của Quý đơn vị.</p>' : '') +
           '<div class="hero-cta" style="margin-top:20px">' +
             '<a class="btn btn--primary" href="' + quote + '">Báo giá mẫu này</a>' +
             '<a class="btn btn--outline" href="https://zalo.me/0904673188" target="_blank" rel="noopener">Hỏi qua Zalo</a>' +

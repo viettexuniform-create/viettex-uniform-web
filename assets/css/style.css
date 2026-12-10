@@ -140,9 +140,9 @@ ul { padding-left: 1.2em; }
 .hero h1 em { font-style: normal; color: #fff; background: linear-gradient(transparent 78%, var(--accent) 78%, var(--accent) 92%, transparent 92%); }
 .hero-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-lg); border: 4px solid rgba(255,255,255,.12); }
 /* Hero trang chủ: ảnh sạch + logo chuẩn (không dùng banner có chữ in sẵn) */
-.hero--home .container { grid-template-columns: 1fr 1.05fr; gap: 48px; padding-top: 56px; padding-bottom: 64px; }
-.hero-mark { width: 210px; height: auto; margin-bottom: 22px; }
-.hero--home h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 800; }
+.hero--home .container { grid-template-columns: 1fr 1.05fr; gap: 48px; padding-top: 44px; padding-bottom: 56px; align-items: center; }
+.hero-mark { width: 170px; height: auto; margin-bottom: 16px; }
+.hero--home h1 { font-size: clamp(1.75rem, 2.7vw, 2.45rem); font-weight: 800; line-height: 1.2; }
 .hero-photo { position: relative; }
 .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow-lg); border: 4px solid rgba(255,255,255,.14); }
 .hero-badge { position: absolute; left: -18px; bottom: 26px; background: #fff; color: var(--navy); border-radius: 14px; padding: 14px 18px; box-shadow: var(--shadow-lg); max-width: 230px; }
@@ -446,3 +446,5 @@ ul { padding-left: 1.2em; }
 .form-fallback { margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line); }
 .form-fallback p { margin: 0 0 6px; font-size: .92rem; }
 .form-fallback .btn { margin-top: 8px; }
+.hero-call { margin-top: 16px; font-size: .92rem; color: rgba(255,255,255,.8); }
+.hero-call a { color: #fff; font-weight: 700; white-space: nowrap; }

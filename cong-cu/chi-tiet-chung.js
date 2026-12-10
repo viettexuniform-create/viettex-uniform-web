@@ -72,7 +72,7 @@ ${rows.map(r => `        <tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`)
       <h3>Quy trình đặt may mẫu ${o.ma}</h3>
       <ol class="pd-steps">
         <li><strong>Tư vấn</strong><span>Gửi logo, màu, số lượng, thời gian cần hàng qua hotline ${HOT} hoặc Zalo.</span></li>
-        <li><strong>Thiết kế miễn phí</strong><span>Viettex lên bản thiết kế mẫu ${o.ma} theo màu và logo của ${o.laTreEm ? 'trường' : 'bạn'}.</span></li>
+        <li><strong>Thiết kế miễn phí</strong><span>Viettex lên bản thiết kế mẫu ${o.ma} theo màu và logo của ${o.laTreEm ? 'trường' : 'Quý khách'}.</span></li>
         <li><strong>May mẫu duyệt</strong><span>May mẫu thật để duyệt form, chất liệu, màu trước khi sản xuất.</span></li>
         <li><strong>Sản xuất &amp; giao hàng</strong><span>Kiểm tra từng sản phẩm, đóng gói ${o.laTreEm ? 'theo lớp' : 'theo phòng ban'} và giao tận nơi.</span></li>
       </ol>
@@ -103,9 +103,9 @@ ${faq(o).map(([q, a], i) => `        <details${i ? '' : ' open'}><summary>${q}</
 
 function faq(o) {
   return [
-    [`Có đổi được màu mẫu ${o.ma} không?`, `Có. Mẫu ${o.ma} là thiết kế tham khảo – Viettex Uniform giữ kiểu dáng và đổi màu thân áo, màu viền theo nhận diện ${o.laTreEm ? 'của trường' : 'thương hiệu của bạn'}, gửi bản thiết kế miễn phí trước khi báo giá.`],
+    [`Có đổi được màu mẫu ${o.ma} không?`, `Có. Mẫu ${o.ma} là thiết kế tham khảo – Viettex Uniform giữ kiểu dáng và đổi màu thân áo, màu viền theo nhận diện ${o.laTreEm ? 'của trường' : 'thương hiệu của Quý đơn vị'}, gửi bản thiết kế miễn phí trước khi báo giá.`],
     ['Giá may phụ thuộc vào những gì?', 'Đơn giá phụ thuộc chất liệu vải, số lượng, kiểu dáng và cách thêu in logo (số vị trí, số màu). Gửi yêu cầu để nhận báo giá chi tiết từng phương án.'],
-    ['Có được xem mẫu thật trước khi đặt số lượng lớn không?', 'Có. Viettex Uniform may mẫu thực tế để bạn kiểm tra form, chất liệu, màu và vị trí logo; chỉ sản xuất hàng loạt sau khi mẫu được duyệt.'],
+    ['Có được xem mẫu thật trước khi đặt số lượng lớn không?', 'Có. Viettex Uniform may mẫu thực tế để Quý khách kiểm tra form, chất liệu, màu và vị trí logo; chỉ sản xuất hàng loạt sau khi mẫu được duyệt.'],
     [o.laTreEm ? 'Viettex có hỗ trợ đăng ký size theo lớp không?' : 'Có may đủ size cho cả đội ngũ không?', o.laTreEm ? 'Có. Viettex gửi bảng size theo độ tuổi và mẫu thử size, hỗ trợ giáo viên tổng hợp size theo lớp và may bổ sung trong năm học.' : 'Có. Viettex may đủ dải size nam nữ, nhận danh sách size từng người và may theo số đo riêng cho trường hợp đặc biệt.']
   ];
 }

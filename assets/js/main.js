@@ -37,6 +37,13 @@
   var note = document.getElementById("q-note");
   if (mau && note && /^[A-Za-z0-9-]{2,20}$/.test(mau)) note.value = "Tôi quan tâm mẫu " + mau + ". ";
 
+  // Nút có data-note: điền sẵn nội dung yêu cầu vào form (vd. "Đặt lịch khảo sát")
+  document.querySelectorAll('[data-note]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (note) { note.value = a.getAttribute('data-note'); setTimeout(function () { var n = document.getElementById('q-name'); (n || note).focus({ preventScroll: true }); }, 400); }
+    });
+  });
+
   // Năm bản quyền
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
